@@ -12,6 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
+<script src="/main.js" defer></script>
 </head>
 <body>
 
@@ -30,16 +31,16 @@
 
 <section class="hero">
   <p class="kicker">Music player for macOS</p>
-  <h1>Every bit.<br>Nothing<br><span class="shout">else.</span></h1>
+  <h1 class="slam"><span>Every bit.</span><br><span>Nothing</span><br><span class="shout">else.</span></h1>
   <p class="lede">Ryve plays your lossless library exactly as it was mastered, straight to your DAC. Native to the Mac. Paid for once.</p>
   <div class="cta">
-    <a class="btn" href="#price">Download free trial</a>
-    <span class="note">[MACOS REQUIREMENT] · <span data-price>$59</span> one-time</span>
+    <a class="btn" href="#price">Launching soon</a>
+    <span class="note">14-day free trial · <span data-price>$59</span> once · launch price $39</span>
   </div>
-  <figure class="shot hero-shot">
+  <figure class="shot hero-shot reveal">
     <picture>
-      <source srcset="/screenshots/hero-dark.png" media="(prefers-color-scheme: dark)">
-      <img src="/screenshots/hero-light.png" alt="Ryve's Poster interface showing an album playing" width="1600" height="1000" onerror="this.closest('figure').classList.add('missing')">
+      <source srcset="/screenshots/ryve-nowPlaying-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="/screenshots/ryve-nowPlaying-light.png" alt="Ryve's Now Playing screen: the track title in huge type, a 0 BITS ALTERED stamp, and the DAC locked at 44.1 kHz in exclusive mode" width="2360" height="1520" onerror="this.closest('figure').classList.add('missing')">
     </picture>
     <figcaption class="slot">Screenshot coming</figcaption>
   </figure>
@@ -53,9 +54,9 @@
 </section>
 
 <section id="features" class="features">
-  <h2 class="section-title">What it does</h2>
+  <h2 class="section-title reveal">What it does</h2>
 
-  <article class="feature">
+  <article class="feature reveal">
     <span class="num">01</span>
     <div>
       <h3>Bit-perfect, by default.</h3>
@@ -64,7 +65,7 @@
     </div>
   </article>
 
-  <article class="feature">
+  <article class="feature reveal">
     <span class="num">02</span>
     <div>
       <h3>Follows your DAC.</h3>
@@ -72,7 +73,7 @@
     </div>
   </article>
 
-  <article class="feature">
+  <article class="feature reveal">
     <span class="num">03</span>
     <div>
       <h3>Every lossless format.</h3>
@@ -80,7 +81,7 @@
     </div>
   </article>
 
-  <article class="feature">
+  <article class="feature reveal">
     <span class="num">04</span>
     <div>
       <h3>Gapless. Always.</h3>
@@ -88,15 +89,22 @@
     </div>
   </article>
 
-  <article class="feature">
+  <article class="feature reveal">
     <span class="num">05</span>
     <div>
       <h3>Sound tools. All off until you want them.</h3>
       <p>Parametric EQ with headphone correction (import AutoEq or Equalizer APO files), crossfeed for headphones, ReplayGain, upsampling, and three volume modes per device: fixed 0 dB, your DAC's hardware volume, or 64-bit dithered digital. Every tool is included. Nothing is an add-on.</p>
+      <p>Turn one on and the stamp changes from <b>0 BITS ALTERED</b> to <b>PROCESSED</b>, so you always know what you're hearing.</p>
+      <figure class="shot inline">
+        <picture>
+          <source srcset="/screenshots/ryve-nowPlaying-processed-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="/screenshots/ryve-nowPlaying-processed-light.png" alt="Now Playing with the PROCESSED stamp shown when a sound tool is on" width="2360" height="1520" loading="lazy">
+        </picture>
+      </figure>
     </div>
   </article>
 
-  <article class="feature">
+  <article class="feature reveal">
     <span class="num">06</span>
     <div>
       <h3>Made for the Mac. Only the Mac.</h3>
@@ -104,7 +112,7 @@
     </div>
   </article>
 
-  <article class="feature">
+  <article class="feature reveal">
     <span class="num">07</span>
     <div>
       <h3>Your library, loud and clear.</h3>
@@ -114,14 +122,38 @@
 </section>
 
 <section class="gallery" aria-label="Screenshots">
-  <figure class="shot"><img src="/screenshots/library.png" alt="Ryve library view" loading="lazy" onerror="this.closest('figure').classList.add('missing')"><figcaption class="slot">Library</figcaption></figure>
-  <figure class="shot"><img src="/screenshots/album.png" alt="Ryve album view" loading="lazy" onerror="this.closest('figure').classList.add('missing')"><figcaption class="slot">Album</figcaption></figure>
-  <figure class="shot"><img src="/screenshots/sound.png" alt="Ryve sound settings with parametric EQ" loading="lazy" onerror="this.closest('figure').classList.add('missing')"><figcaption class="slot">Sound</figcaption></figure>
-  <figure class="shot"><img src="/screenshots/menubar.png" alt="Ryve menu bar player" loading="lazy" onerror="this.closest('figure').classList.add('missing')"><figcaption class="slot">Menu bar</figcaption></figure>
+  <figure class="shot">
+    <picture>
+      <source srcset="/screenshots/ryve-album-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="/screenshots/ryve-album-light.png" alt="Ryve album page with a numbered track list" width="2360" height="1520" loading="lazy">
+    </picture>
+    <figcaption>Album</figcaption>
+  </figure>
+  <figure class="shot">
+    <picture>
+      <source srcset="/screenshots/ryve-albums-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="/screenshots/ryve-albums-light.png" alt="Ryve library showing album covers" width="2360" height="1520" loading="lazy">
+    </picture>
+    <figcaption>Library</figcaption>
+  </figure>
+  <figure class="shot tall">
+    <picture>
+      <source srcset="/screenshots/ryve-settings-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="/screenshots/ryve-settings-light.png" alt="Ryve settings for the output device and sound tools" width="1280" height="1376" loading="lazy">
+    </picture>
+    <figcaption>Settings</figcaption>
+  </figure>
+  <figure class="shot tall">
+    <picture>
+      <source srcset="/screenshots/ryve-mini-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="/screenshots/ryve-mini-light.png" alt="Ryve menu bar player" width="640" height="600" loading="lazy">
+    </picture>
+    <figcaption>Menu bar player</figcaption>
+  </figure>
 </section>
 
 <section id="compare" class="compare">
-  <h2 class="section-title">Ryve vs Audirvana Studio</h2>
+  <h2 class="section-title reveal">Ryve vs Audirvana Studio</h2>
   <p class="lede">Audirvana is a fine player. Here is where each one stands, honestly, so you can choose.</p>
   <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table">
   <table>
@@ -131,7 +163,7 @@
     <tbody>
       <tr class="group"><th colspan="3" scope="colgroup">Cost</th></tr>
       <tr><th scope="row">Price</th><td class="win"><span data-price>$59</span> once</td><td>€6.99 a month or €69.99 a year</td></tr>
-      <tr><th scope="row">Over three years</th><td class="win"><span data-price>$59</span></td><td>€209.97 (yearly plan)</td></tr>
+      <tr><th scope="row">Over three years</th><td class="win"><span data-price>$59</span></td><td><span data-count="209.97">€209.97</span> (yearly plan)</td></tr>
       <tr><th scope="row">EQ, crossfeed and DSP included</th><td class="win">Yes</td><td>Yes in Studio. Extra in Origin (one-time edition)</td></tr>
       <tr><th scope="row">Account needed</th><td class="win">No</td><td>Yes</td></tr>
 
@@ -169,8 +201,8 @@
 </section>
 
 <section id="price" class="price">
-  <h2 class="section-title">Pay once.</h2>
-  <div class="price-card">
+  <h2 class="section-title reveal">Pay once.</h2>
+  <div class="price-card reveal">
     <p class="big" data-price>$59</p>
     <p class="launch"><b>Launch price: $39</b> for the first four weeks.</p>
     <ul>
@@ -184,7 +216,7 @@
 </section>
 
 <section id="faq" class="faq">
-  <h2 class="section-title">Questions</h2>
+  <h2 class="section-title reveal">Questions</h2>
   <details><summary>What does bit-perfect mean?</summary><p>The numbers in your music file reach your DAC unchanged. macOS normally mixes all audio together and may resample or scale it. Ryve takes the DAC for itself and skips all of that, unless you turn on a sound tool.</p></details>
   <details><summary>Do I need an expensive DAC?</summary><p>No. Ryve works with your Mac's built-in output, AirPods, or any USB DAC. The more capable your DAC, the more Ryve has to work with.</p></details>
   <details><summary>Does Ryve stream?</summary><p>Version 1.0 plays files on your Mac and attached drives. Qobuz arrives in 1.1, free for every owner.</p></details>
@@ -201,6 +233,14 @@
     <a href="/privacy.html">Privacy</a>
     <a href="mailto:hello@ryve.me">hello@ryve.me</a>
   </nav>
+  <div class="shout-pick" role="group" aria-label="Try a shout colour">
+    <span>Shout colour</span>
+    <button type="button" data-c="#e9502b" aria-pressed="true" aria-label="Orange" style="background:#e9502b"></button>
+    <button type="button" data-c="#f2c230" aria-pressed="false" aria-label="Yellow" style="background:#f2c230"></button>
+    <button type="button" data-c="#2f6bff" aria-pressed="false" aria-label="Blue" style="background:#2f6bff"></button>
+    <button type="button" data-c="#1fa463" aria-pressed="false" aria-label="Green" style="background:#1fa463"></button>
+    <button type="button" data-c="#ff5fa2" aria-pressed="false" aria-label="Pink" style="background:#ff5fa2"></button>
+  </div>
   <p class="fine">© 2026 Ryve. Mac, macOS and AirPods are trademarks of Apple Inc.</p>
 </footer>
 
