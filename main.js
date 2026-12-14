@@ -48,7 +48,7 @@
       var t0 = performance.now();
       (function tick(t){
         var p = Math.min(1, (t - t0) / 900), v = target * (1 - Math.pow(1 - p, 3));
-        count.textContent = '€' + v.toFixed(2);
+        count.textContent = '$' + v.toFixed(2);
         if (p < 1) requestAnimationFrame(tick);
       })(t0);
     });

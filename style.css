@@ -67,11 +67,12 @@ main,.bar,.foot{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 @media (max-width:720px){.gallery{grid-template-columns:1fr}}
 
 .table-wrap{overflow-x:auto;border:var(--rule)}
-table{border-collapse:collapse;width:100%;min-width:640px;font-size:16px}
+table{border-collapse:collapse;width:100%;min-width:820px;font-size:16px}
 th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--ink);vertical-align:top}
 thead th{font-size:22px;font-weight:900;letter-spacing:-.02em;border-bottom:var(--rule);background:var(--paper);position:sticky;top:0}
 thead th.us{color:var(--shout);font-size:30px;letter-spacing:-.05em}
-tbody th{font-weight:600;width:38%}
+tbody th{font-weight:600;width:28%}
+td small{font-size:13px;color:var(--mute)}
 tr.group th{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:13px;background:var(--ink);color:var(--paper);padding:8px 16px}
 td.win{font-weight:900}
 td.win::before{content:"";display:inline-block;width:10px;height:10px;background:var(--shout);margin-right:8px}
@@ -146,3 +147,9 @@ tbody tr:not(.group):hover{background:color-mix(in srgb,var(--shout) 14%,transpa
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:800px){.facts div:nth-child(even){padding-left:16px}}
+td.them{font-weight:700}
+td.them::before{content:"";display:inline-block;width:10px;height:10px;border:2px solid var(--ink);margin-right:8px;vertical-align:-1px}
+.legend{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.06em;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.legend .key{display:inline-block;width:12px;height:12px}
+.legend .key.win{background:var(--shout)}
+.legend .key.them{border:2px solid var(--ink);margin-left:14px}
