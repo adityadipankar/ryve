@@ -104,6 +104,7 @@ td.them{font-weight:700}
 .feature p.proof b{color:var(--shout)}
 .feature p+p{margin-top:14px}
 .feature .shot.inline{margin-top:24px;max-width:760px}
+.feature .shot.inline.square{max-width:520px}
 
 /* ---- micro-interactions ---- */
 .btn{box-shadow:5px 5px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease,background .12s,color .12s}
