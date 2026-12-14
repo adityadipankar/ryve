@@ -153,3 +153,4 @@ td.them::before{content:"";display:inline-block;width:10px;height:10px;border:2p
 .legend .key{display:inline-block;width:12px;height:12px}
 .legend .key.win{background:var(--shout)}
 .legend .key.them{border:2px solid var(--ink);margin-left:14px}
+.price .shot.unlock{margin-top:40px;max-width:900px}
