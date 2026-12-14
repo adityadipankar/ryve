@@ -46,7 +46,7 @@
 </section>
 
 <section class="facts" aria-label="Key facts">
-  <div><b>0</b><span>bits changed on the way to your DAC</span></div>
+  <div><b>0</b><span>bits altered. Checked live while you listen.</span></div>
   <div><b>DSD512</b><span>DSF and DFF, up to 22.6 MHz</span></div>
   <div><b>1×</b><span>you pay. No subscription.</span></div>
   <div><b>0</b><span>accounts, trackers or ads</span></div>
@@ -59,7 +59,8 @@
     <span class="num">01</span>
     <div>
       <h3>Bit-perfect, by default.</h3>
-      <p>Ryve takes exclusive control of your DAC and sends it the samples in your file, untouched. No macOS mixer, no silent resampling, no volume scaling unless you ask for it. Verified on hardware from 44.1 to 192 kHz.</p>
+      <p>Ryve takes exclusive control of your DAC and sends it the samples in your file, untouched. No macOS mixer, no silent resampling, no volume scaling unless you ask for it. Tested on hardware from 44.1 to 192 kHz.</p>
+      <p class="proof">And it proves it, live. About three times a second, Ryve compares a checksum of the decoded audio with the exact bytes handed to macOS for your DAC. The Now Playing stamp reads <b>0 BITS ALTERED · VERIFIED</b>, and a details panel counts every matched block. It can't see inside your USB cable or DAC, and it says so.</p>
     </div>
   </article>
 
@@ -136,6 +137,7 @@
 
       <tr class="group"><th colspan="3" scope="colgroup">Sound</th></tr>
       <tr><th scope="row">Bit-perfect, exclusive DAC access</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Live proof of bit-perfect output</th><td class="win">Yes, checksum on every block</td><td>—</td></tr>
       <tr><th scope="row">Automatic sample-rate switching</th><td>Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Per-device sound profiles</th><td class="win">Yes</td><td>—</td></tr>
       <tr><th scope="row">DSD files</th><td>DSD64 to DSD512, DoP output</td><td>Yes</td></tr>
