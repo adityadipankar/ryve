@@ -9,17 +9,48 @@
 </head>
 <body>
 <header class="bar"><a class="mark" href="/">ryve</a><nav aria-label="Main"><a class="btn small" href="/#price">Get ryve</a></nav></header>
-<main class="doc">
+<main class="doc tech">
 <h1>Support</h1>
 <p>Write to <a href="mailto:hello@ryve.me">hello@ryve.me</a>. Tell us your Mac model, macOS version, Ryve version (Ryve › About) and your DAC or headphones. We reply within two working days.</p>
-<h2>My DAC shows a different sample rate</h2>
-<p>Check that the DAC is selected as Ryve's output and that its sound profile isn't set to upsample. If the DAC can't play a file's rate, Ryve resamples it and tells you it did.</p>
-<h2>Other apps go quiet while Ryve plays</h2>
-<p>That is exclusive mode, which bit-perfect playback needs. Pause Ryve to hear other apps again.</p>
-<h2>DSD files</h2>
+<p><b>Report a Problem</b> in Ryve does this for you: it opens a draft email to us in your own mail app, with the details filled in. You see and can edit everything before you send it, and nothing is sent on its own.</p>
+<dl class="specs">
+  <div><dt>Ryve for Mac</dt><dd>macOS 14+<small>Apple silicon and Intel</small></dd></div>
+  <div><dt>Ryve Remote</dt><dd>iOS 17+<small>Coming in 1.1</small></dd></div>
+  <div><dt>Reply time</dt><dd>2 days<small>Working days, by email</small></dd></div>
+</dl>
+
+<h2 id="dac">My DAC shows a different sample rate</h2>
+<p>Run the <b>DAC check</b> for that output first: open Settings&nbsp;› Output and choose “Check this output…”. The check gives a YES, PARTLY or NO verdict for bit-perfect playback and a one-line fix for each problem it finds.</p>
+<ul>
+  <li>Make sure the DAC is selected as Ryve's output.</li>
+  <li>Make sure the DAC's own settings or app aren't set to upsample.</li>
+  <li>If the DAC can't play a file's rate, Ryve resamples it with a high-quality filter and tells you it did.</li>
+</ul>
+
+<h2 id="exclusive">Other apps go quiet while Ryve plays</h2>
+<p>That's exclusive mode, which bit-perfect playback needs. Pause Ryve to hear other apps again.</p>
+
+<h2 id="dsd">DSD files</h2>
 <p>Ryve plays DSF and DFF files, DSD64 to DSD512, by converting them to high-resolution PCM with its own converter, so any DAC can play them. DoP output for DSD DACs is coming.</p>
-<h2>Refunds</h2>
-<p>Mac App Store purchases are refunded through Apple at reportaproblem.apple.com.</p>
+
+<h2 id="artwork">Find artwork and tags</h2>
+<p>It's off until you turn it on. Before the first lookup, Ryve shows exactly what it will send: the album's artist and title, and its track titles and durations. Nothing changes until you tick it, field by field, and one click undoes the whole album. Changes stay in Ryve's library unless you've turned on writing tags to files.</p>
+
+<h2 id="remote">Ryve Remote won't connect</h2>
+<p>Ryve Remote comes with Ryve 1.1. If the iPhone stays on "Connecting", check these in order:</p>
+<ol class="steps">
+  <li>In Ryve on your Mac, turn on <b>Allow Ryve Remote on this network</b>. It's off until you do, and nothing listens before that.</li>
+  <li>Put both on the same home network: not a guest Wi-Fi, and no VPN on either.</li>
+  <li>On the iPhone, allow Ryve Remote in Settings&nbsp;› Privacy &amp;&nbsp;Security&nbsp;› Local&nbsp;Network.</li>
+  <li>If your Mac's firewall is on, allow incoming connections for Ryve in System&nbsp;Settings&nbsp;› Network&nbsp;› Firewall.</li>
+</ol>
+
+<h2 id="trial">Trial and purchase</h2>
+<p>Every feature is open for 14 days. After that, playback stops until you unlock Ryve; your library, Health and settings stay open. Unlocking is a single purchase through the Mac App Store, with no subscription.</p>
+<p>On another Mac, or after reinstalling, choose <b>Restore Purchases</b> in Ryve while signed in to the App Store with the Apple Account you bought it with.</p>
+
+<h2 id="refunds">Refunds</h2>
+<p>Mac App Store purchases are refunded by Apple at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.</p>
 </main>
 <footer class="foot"><span class="mark">ryve</span><nav aria-label="Footer"><a href="/how-we-test.html">How we test</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a></nav></footer>
 </body>
