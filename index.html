@@ -50,7 +50,7 @@
   <div><b>0</b><span>bits altered. Checked live while you listen.</span></div>
   <div><b>1×</b><span>you pay. Every sound tool included. No add&#8209;ons.</span></div>
   <div><b>0</b><span>accounts, trackers or ads</span></div>
-  <div><b>Offline</b><span>Plays with no internet. Licence checks never stop a song.</span></div>
+  <div><b>Offline</b><span>by default. Nothing goes online unless you turn it on.</span></div>
 </section>
 
 <section id="features" class="features">
@@ -78,8 +78,8 @@
   <article class="feature reveal">
     <span class="num">02</span>
     <div>
-      <h3>Yours. No account, no internet.</h3>
-      <p>Pay once and Ryve is yours. There's nothing to sign in to and nothing to renew. It plays, analyses and corrects your music with no connection at all, and licence checks never interrupt a song. Every sound tool on this page is included. None of them is a paid add-on.</p>
+      <h3>Yours. No account, no internet needed.</h3>
+      <p>Pay once and Ryve is yours. There's nothing to sign in to and nothing to renew. It plays, analyses and corrects your music with no connection at all, and licence checks never interrupt a song. Offline is the default: nothing goes online unless you turn it on, like artwork and tag lookup. Every sound tool on this page is included. None of them is a paid add-on.</p>
     </div>
   </article>
 
@@ -225,6 +225,18 @@
       </ul>
       <p>A library health report lists every flagged album, along with missing artwork, messy album tags and likely duplicates. A ready-made <b>Suspect Hi-Res</b> smart playlist gathers the flagged files in one place.</p>
       <p class="scope"><b>Scope:</b> flags are suspicions read from the spectrum and the bits in use, not proof, and Ryve says so. It won't catch every fake: a high-bitrate lossy source, such as AAC at 256 kb/s, can look too much like a real master.</p>
+      <p><b>Find online…</b> on a flagged album looks it up on MusicBrainz and lists matching releases, best match first, each with its reasons, such as "All 5 lengths within 3 s". You pick every change. Nothing is applied on its own. If lookup is off, Ryve first shows exactly what it would send and asks before turning it on.</p>
+      <dl class="specs terms">
+        <div><dt>Default</dt><dd>Off · Settings&nbsp;›&nbsp;Library</dd></div>
+        <div><dt>Sends</dt><dd>Artist · album · track titles · lengths</dd></div>
+        <div><dt>Sources</dt><dd><a href="https://musicbrainz.org" rel="noopener">MusicBrainz</a> (CC0) · <a href="https://coverartarchive.org" rel="noopener">Cover&nbsp;Art&nbsp;Archive</a></dd></div>
+      </dl>
+      <ul class="checks">
+        <li>A checkbox for every field, yours beside MusicBrainz's. Fields you edited yourself start unticked</li>
+        <li>One click undoes the whole album</li>
+        <li>Changes stay in Ryve's library unless you've turned on writing tags to files. Cover embedding is FLAC only, for now</li>
+        <li>No account, and no audio fingerprinting</li>
+      </ul>
       <figure class="shot inline">
         <picture>
           <source srcset="/screenshots/ryve-health-dark.png" media="(prefers-color-scheme: dark)">
@@ -347,7 +359,7 @@
   <details><summary>What does bit-perfect mean?</summary><p>The numbers in your music file reach your DAC unchanged. macOS normally mixes all audio together and may resample or scale it. Ryve takes the DAC for itself and skips all of that, unless you turn on a sound tool.</p></details>
   <details><summary>Do I need an expensive DAC?</summary><p>No. Ryve works with your Mac's built-in output, AirPods, or any USB DAC. The more capable your DAC, the more Ryve has to work with. The DAC check in Ryve tells you exactly what yours can do, and what to change.</p></details>
   <details><summary>Does Ryve stream?</summary><p>Version 1.0 plays files on your Mac and attached drives. Qobuz arrives in 1.1, free for every owner.</p></details>
-  <details><summary>Does Ryve need the internet?</summary><p>No. Ryve plays, analyses and corrects your music with no connection at all. There's no account to sign in to, and licence checks never interrupt a song.</p></details>
+  <details><summary>Does Ryve need the internet?</summary><p>No. Ryve plays, analyses and corrects your music with no connection at all. There's no account to sign in to, and licence checks never interrupt a song. Nothing goes online unless you turn it on, like the optional artwork and tag lookup.</p></details>
   <details><summary>Can I use my own room or headphone correction?</summary><p>Yes. Export an impulse response from REW, Acourate, rePhase or HeSuVi as WAV, AIFF, FLAC or CAF, then choose it in Settings, Filters. Each output device keeps its own filter.</p></details>
   <details><summary>Will it change my files?</summary><p>Only if you ask. Tag edits stay in Ryve's library unless you turn on writing them to the files, and then Ryve checks that the audio is bit-identical before it replaces the file. It never moves or renames your files and folders.</p></details>
   <details><summary>How does the trial work?</summary><p>Download Ryve free and use every feature for 14 days. Then unlock it with a single purchase. Already bought it? Restore Purchases brings it back on another Mac.</p></details>
