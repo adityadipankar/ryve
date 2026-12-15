@@ -119,9 +119,15 @@ tr.group th{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em
 .faq details[open] summary::after{content:"–"}
 .faq summary:hover{color:var(--shout)}
 .faq p{margin:14px 0 4px 56px;max-width:72ch;padding-left:16px;border-left:2px solid color-mix(in srgb,var(--ink) 18%,transparent);font-family:var(--mono);font-size:14px;line-height:1.7;letter-spacing:.01em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
-.faq details[open] p{animation:faq-in .25s ease-out}
+.faq details[open] :is(p,ol){animation:faq-in .25s ease-out}
+.faq ol{margin:6px 0 4px 56px;max-width:72ch;padding:0 0 0 16px;border-left:2px solid color-mix(in srgb,var(--ink) 18%,transparent);list-style:none;counter-reset:fix;font-family:var(--mono);font-size:14px;line-height:1.7;letter-spacing:.01em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.faq ol li{position:relative;padding:8px 0 8px 34px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.faq ol li:first-child{border-top:0}
+.faq ol li::before{counter-increment:fix;content:counter(fix,decimal-leading-zero);position:absolute;left:0;top:calc(8px + .3em);font-size:11px;letter-spacing:.06em;color:var(--shout)}
+.faq :is(p,ol) b{color:var(--ink)}
+.faq p+ol{margin-top:0;padding-top:4px}
 @keyframes faq-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-@media (max-width:600px){.faq summary::before{width:40px}.faq p{margin-left:0}}
+@media (max-width:600px){.faq summary::before{width:40px}.faq :is(p,ol){margin-left:0}}
 
 .foot{border-top:var(--rule);margin-top:96px;padding-top:28px;padding-bottom:48px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:baseline}
 .foot nav{display:flex;gap:24px;flex-wrap:wrap}
