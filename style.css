@@ -62,12 +62,7 @@ main,.bar,.foot{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 .feature p b{color:var(--ink);font-weight:700}
 @media (max-width:640px){.feature{grid-template-columns:1fr;gap:8px}}
 
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:40px 24px;margin-top:64px;align-items:start}
-.gallery figcaption,.hero-shot+figcaption{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:13px;padding:10px 0 0;background:var(--paper);color:var(--ink);position:absolute;top:100%;left:0}
-.gallery .shot{margin-bottom:28px}
-.gallery .tall{background:transparent;border:0}
-.gallery .tall img{border:var(--rule);border-radius:calc(var(--r) + 4px)}
-@media (max-width:720px){.gallery{grid-template-columns:1fr}}
+.hero-shot+figcaption{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:13px;padding:10px 0 0;background:var(--paper);color:var(--ink);position:absolute;top:100%;left:0}
 
 .table-wrap{overflow-x:auto;border:var(--rule)}
 table{border-collapse:collapse;width:100%;min-width:820px;font-size:16px}
@@ -162,11 +157,7 @@ tr.group th{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em
 tbody tr:not(.group){transition:background .12s}
 tbody tr:not(.group):hover{background:color-mix(in srgb,var(--shout) 14%,transparent)}
 
-.gallery .shot img,.hero-shot img{transition:transform .25s ease}
-.gallery figure:hover img{transform:translate(-3px,-3px)}
-.gallery figure.shot{transition:box-shadow .25s ease}
-.gallery figure.shot:not(.tall):hover{box-shadow:8px 8px 0 var(--shout)}
-.gallery figure.tall:hover img{box-shadow:8px 8px 0 var(--shout)}
+.hero-shot img{transition:transform .25s ease}
 
 .faq summary::after{display:inline-block;transition:transform .2s}
 .faq details[open] summary::after{content:"+";transform:rotate(45deg)}
@@ -243,3 +234,8 @@ tbody tr:not(.group):hover{background:color-mix(in srgb,var(--shout) 14%,transpa
 .phone-side{display:grid;gap:28px}
 .card img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 0 0 4px var(--ink)}
 @media (max-width:900px){.phones{grid-template-columns:1fr 1fr}.phone-side{grid-column:1/-1}}
+.feature .shot.inline.mini{max-width:320px;overflow:visible}
+.feature .shot.inline figcaption{position:absolute;top:100%;left:-4px;padding-top:10px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);white-space:nowrap}
+.feature .shot.inline:has(figcaption){margin-bottom:28px}
+.feature .shot.inline{transition:transform .25s ease,box-shadow .25s ease}
+.feature .shot.inline:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--shout)}
