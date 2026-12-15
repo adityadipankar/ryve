@@ -88,6 +88,17 @@
     <div>
       <h3>Follows your DAC.</h3>
       <p>Sample rate switches automatically, track by track. Each output device keeps its own profile: volume mode, EQ, limits. If a DAC can't take a file's rate, Ryve resamples it with a high-quality filter and tells you it did.</p>
+      <p><b>DAC check</b> gives every output a YES, PARTLY or NO verdict for bit-perfect playback, a sentence saying why, and a one-line fix for each problem it finds:</p>
+      <ul>
+        <li><b>Connection:</b> USB, built-in, and why AirPlay and Bluetooth can't be bit-perfect</li>
+        <li><b>Format:</b> sample rates, bit depth, integer or float</li>
+        <li><b>Exclusive access:</b> and which app is holding the device if another one is</li>
+        <li><b>Volume:</b> the device's own control or fixed 0 dB</li>
+        <li><b>Your library:</b> which of your files' rates will be converted, and to what</li>
+        <li><b>Run test:</b> plays digital silence at each rate and times how long your DAC takes to lock, then puts everything back. A MOTU M4 locked at every rate from 44.1 to 192 kHz in 37 to 850 ms.</li>
+      </ul>
+      <p class="scope"><b>Scope:</b> DAC check tests what Ryve sends through macOS. It can't see inside the cable or the DAC.</p>
+      <p>The first time you open Ryve, a five-step setup picks your music and your output, shows each device's verdict, and explains the stamp. Skip any step, run it again from Settings, or do all of it from the keyboard.</p>
     </div>
   </article>
 
@@ -351,7 +362,7 @@
 <section id="faq" class="faq">
   <h2 class="section-title reveal">Questions</h2>
   <details><summary>What does bit-perfect mean?</summary><p>The numbers in your music file reach your DAC unchanged. macOS normally mixes all audio together and may resample or scale it. Ryve takes the DAC for itself and skips all of that, unless you turn on a sound tool.</p></details>
-  <details><summary>Do I need an expensive DAC?</summary><p>No. Ryve works with your Mac's built-in output, AirPods, or any USB DAC. The more capable your DAC, the more Ryve has to work with.</p></details>
+  <details><summary>Do I need an expensive DAC?</summary><p>No. Ryve works with your Mac's built-in output, AirPods, or any USB DAC. The more capable your DAC, the more Ryve has to work with. The DAC check in Ryve tells you exactly what yours can do, and what to change.</p></details>
   <details><summary>Does Ryve stream?</summary><p>Version 1.0 plays files on your Mac and attached drives. Qobuz arrives in 1.1, free for every owner.</p></details>
   <details><summary>Does Ryve need the internet?</summary><p>No. Ryve plays, analyses and corrects your music with no connection at all. There's no account to sign in to, and licence checks never interrupt a song.</p></details>
   <details><summary>Can I use my own room or headphone correction?</summary><p>Yes. Export an impulse response from REW, Acourate, rePhase or HeSuVi as WAV, AIFF, FLAC or CAF, then choose it in Settings, Filters. Each output device keeps its own filter.</p></details>
