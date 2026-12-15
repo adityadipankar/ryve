@@ -1,0 +1,16 @@
+name: Style guide check
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  tokens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: tokens.css is generated from tokens.json
+        run: |
+          python3 .github/scripts/build_tokens.py tokens.json
+          git diff --exit-code tokens.css
+      - name: style.css uses only tokens
+        run: python3 .github/scripts/lint_css.py
