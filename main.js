@@ -39,6 +39,22 @@
     });
   });
 
+  // Round each screenshot frame to match the macOS window corner inside it.
+  // Every capture has a 35 px window corner at its own pixel size.
+  var WIN_R = 35, shots = document.querySelectorAll('.shot img');
+  function fitCorner(img){
+    if (!img.naturalWidth || !img.clientWidth) return;
+    img.closest('.shot').style.setProperty('--r', (WIN_R * img.clientWidth / img.naturalWidth).toFixed(2) + 'px');
+  }
+  shots.forEach(function(img){
+    if (img.complete) fitCorner(img);
+    img.addEventListener('load', function(){ fitCorner(img); });
+  });
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(function(es){ es.forEach(function(e){ fitCorner(e.target); }); });
+    shots.forEach(function(img){ ro.observe(img); });
+  }
+
   // Count the three-year saving when the table comes into view
   var count = document.querySelector('[data-count]');
   if (count && !reduce && 'IntersectionObserver' in window) {

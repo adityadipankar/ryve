@@ -35,7 +35,9 @@ main,.bar,.foot{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 .note{font-family:var(--mono);font-size:14px;color:var(--mute)}
 
 .shot{margin:0;border:var(--rule);background:var(--ink);position:relative}
-.shot img{border-radius:0}
+/* Frames follow the window corner in each screenshot: outer radius = window radius + the 4px rule. main.js sets --r to the rendered window radius. */
+.shot{--r:12px;border-radius:calc(var(--r) + 4px)}
+.shot img{border-radius:var(--r)}
 .shot img{display:block;width:100%;height:auto}
 .shot .slot{display:none}
 .shot.missing{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
@@ -63,7 +65,7 @@ main,.bar,.foot{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 .gallery figcaption,.hero-shot+figcaption{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:13px;padding:10px 0 0;background:var(--paper);color:var(--ink);position:absolute;top:100%;left:0}
 .gallery .shot{margin-bottom:28px}
 .gallery .tall{background:transparent;border:0}
-.gallery .tall img{border:var(--rule)}
+.gallery .tall img{border:var(--rule);border-radius:calc(var(--r) + 4px)}
 @media (max-width:720px){.gallery{grid-template-columns:1fr}}
 
 .table-wrap{overflow-x:auto;border:var(--rule)}
