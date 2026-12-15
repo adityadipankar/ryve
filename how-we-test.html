@@ -10,13 +10,21 @@
 </head>
 <body>
 <header class="bar"><a class="mark" href="/">ryve</a><nav aria-label="Main"><a class="btn small" href="/#price">Get ryve</a></nav></header>
-<main class="doc">
+<main class="doc tech">
 <h1>How we test</h1>
 <p>How Ryve checks its own output, how we test each build, and what we don't claim. Figures are from build 9 and later, December 2026.</p>
+<dl class="specs">
+  <div><dt>Checksum</dt><dd>FNV-1a<small>Running, decoder vs output</small></dd></div>
+  <div><dt>Compared every</dt><dd>16,384 frames<small>About 0.37 s at 44.1 kHz</small></dd></div>
+  <div><dt>Regression set</dt><dd>92 files<small>84 PCM + 8 DSD</small></dd></div>
+  <div><dt>Sample rates</dt><dd>44.1–192 kHz<small>16 and 24 bits</small></dd></div>
+  <div><dt>Automated tests</dt><dd>106<small>88 engine + 18 app</small></dd></div>
+  <div><dt>Library scan</dt><dd>250,000 tracks<small>Synthetic, 48 s from cold</small></dd></div>
+</dl>
 
 <h2>What "bit-perfect" means in Ryve</h2>
 <p>Ryve calls playback bit-perfect only when all of these hold:</p>
-<ul>
+<ul class="checks">
   <li>the device runs at the file's own sample rate;</li>
   <li>no Ryve processing is on: EQ, filters, crossfeed, ReplayGain, digital volume, upsampling or downmix;</li>
   <li>the samples reach Core Audio unchanged, in a format that can carry them (integer, or 32-bit float for sources of 24 bits or fewer, which is exact);</li>
@@ -25,14 +33,14 @@
 <p>If any of these fails, Ryve says <b>Processed</b> and names what changed and why, for example "Resampled to 96 kHz: the device can't play 192 kHz".</p>
 
 <h2>The live check</h2>
-<ul>
+<ol class="steps">
   <li>The decoder writes samples into a lock-free ring buffer and keeps a running checksum (FNV-1a) of every byte it writes.</li>
   <li>The Core Audio callback keeps its own running checksum of the bytes it hands to the device. With straight channel routing, it hashes the output buffer itself.</li>
   <li>Every 16,384 frames (about 0.37 s at 44.1 kHz) the two are compared at the same frame. A match proves those frames reached Core Audio byte-identical to what the decoder produced. A mismatch turns the stamp to <b>Integrity failed</b> and counts the changed blocks.</li>
   <li>At the end of a track, Ryve also checks that every frame written was played, with no underruns.</li>
-</ul>
+</ol>
 <p>The stamp shows <b>Verified</b> with the length of audio proven so far. Seeking restarts the count.</p>
-<p><b>Scope:</b> this proves what Ryve handed to macOS's audio layer. It can't see inside the USB link or the DAC. Exclusive (hog) mode and integer formats are used where the device offers them, so nothing else on the Mac mixes into the stream.</p>
+<p class="scope"><b>Scope:</b> this proves what Ryve handed to macOS's audio layer. It can't see inside the USB link or the DAC. Exclusive (hog) mode and integer formats are used where the device offers them, so nothing else on the Mac mixes into the stream.</p>
 
 <h2>Every build: the regression run</h2>
 <p>A command-line test plays every file in a fixed test set through the real engine, to the end, on a real device. It reports the format chosen, the device's actual rate, any processing and the integrity result.</p>
@@ -63,7 +71,7 @@
 <p>Some things can't be automated honestly: real sleep and wake, physically unplugging a DAC, and real media keys. They're on a hand-check list for every pre-release build, and we say which ones haven't been done yet.</p>
 
 <h2>What we don't claim</h2>
-<ul>
+<ul class="nots">
   <li>Bit-perfect output past macOS's audio layer. We don't measure the DAC's input.</li>
   <li>That Ryve is the only player that checks its output.</li>
   <li>That bit-perfect sounds different. It means Ryve changed nothing.</li>
