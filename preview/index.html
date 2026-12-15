@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ryve — the Mac music player that proves it's bit-perfect. Pay once.</title>
+<meta name="description" content="Ryve is a native Mac music player for lossless files that checks, live, that your music reaches the DAC unaltered. Automatic sample-rate switching, DSD, parametric EQ, room and headphone correction. Pay once. No account, works offline, no tracking.">
+<meta property="og:title" content="ryve — bit-perfect music for the Mac">
+<meta property="og:description" content="Proves it's bit-perfect. Works offline. Pay once.">
+<meta property="og:image" content="https://ryve.me/og.png">
+<meta property="og:url" content="https://ryve.me/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/main.js" defer></script>
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark" href="/" aria-label="ryve home">ryve</a>
+  <nav aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#compare">Compare</a>
+    <a href="#price">Price</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn small" href="#price">Get ryve</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <p class="kicker">Music player for macOS</p>
+  <h1 class="slam"><span>Every bit.</span><br><span>Nothing</span><br><span class="shout">else.</span></h1>
+  <p class="lede">Ryve plays your lossless library exactly as it was mastered, and proves it while you listen. Native to the Mac. Works offline. Paid for once.</p>
+  <div class="cta">
+    <a class="btn" href="#price">Launching soon</a>
+    <span class="note">macOS 14+ · Apple silicon and Intel · 14-day free trial · <span data-price>$59</span> once · launch price $39</span>
+  </div>
+  <figure class="shot hero-shot reveal">
+    <picture>
+      <source srcset="/screenshots/ryve-nowPlaying-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="/screenshots/ryve-nowPlaying-light.png" alt="Ryve's Now Playing screen: the track title in huge type, a 0 BITS ALTERED stamp, and the DAC locked at 44.1 kHz in exclusive mode" width="2360" height="1520" onerror="this.closest('figure').classList.add('missing')">
+    </picture>
+    <figcaption class="slot">Screenshot coming</figcaption>
+  </figure>
+</section>
+
+<section class="facts" aria-label="Key facts">
+  <div><b>0</b><span>bits altered. Checked live while you listen.</span></div>
+  <div><b>1×</b><span>you pay. Every sound tool included. No add&#8209;ons.</span></div>
+  <div><b>0</b><span>accounts, trackers or ads</span></div>
+  <div><b>Offline</b><span>by default. Nothing goes online unless you turn it on.</span></div>
+</section>
+
+<section id="features" class="features">
+  <h2 class="section-title reveal">What it does</h2>
+
+  <article class="feature reveal">
+    <span class="num">01</span>
+    <div>
+      <h3>Bit-perfect. Proven, live.</h3>
+      <p>Ryve takes exclusive control of your DAC and sends it the samples in your file, untouched.</p>
+      <dl class="specs">
+        <div><dt>DAC access</dt><dd>Exclusive<small>Nothing else mixes in</small></dd></div>
+        <div><dt>Tested on hardware</dt><dd>44.1–192 kHz</dd></div>
+        <div><dt>Self-check</dt><dd>~3× a second<small>Checksum of every block</small></dd></div>
+      </dl>
+      <ul class="checks">
+        <li>No macOS mixer</li>
+        <li>No silent resampling</li>
+        <li>No volume scaling unless you ask for it</li>
+      </ul>
+      <p class="proof">Then it checks its own work. About three times a second, Ryve compares a checksum of the decoded audio with the exact bytes handed to macOS for your DAC. The Now Playing stamp reads <b>0 BITS ALTERED · VERIFIED</b>, and a details panel counts every matched block. It can't see inside your USB cable or DAC, and it says so. <a href="/how-we-test.html">How we test</a></p>
+    </div>
+  </article>
+
+  <article class="feature reveal">
+    <span class="num">02</span>
+    <div>
+      <h3>Yours. No account, no internet needed.</h3>
+      <p>Pay once and Ryve is yours. There's nothing to sign in to and nothing to renew. It plays, analyses and corrects your music with no connection at all, and licence checks never interrupt a song. Offline is the default: nothing goes online unless you turn it on, like artwork and tag lookup. Every sound tool on this page is included. None of them is a paid add-on.</p>
+    </div>
+  </article>
+
+  <article class="feature reveal">
+    <span class="num">03</span>
+    <div>
+      <h3>Follows your DAC.</h3>
+      <p>Sample rate switches automatically, track by track. Each output device keeps its own profile: volume mode, EQ, limits. If a DAC can't take a file's rate, Ryve resamples it with a high-quality filter and tells you it did.</p>
+      <p><b>DAC check</b> gives every output a YES, PARTLY or NO verdict for bit-perfect playback, a sentence saying why, and a one-line fix for each problem it finds:</p>
+      <ul>
+        <li><b>Connection:</b> USB, built-in, and why AirPlay and Bluetooth can't be bit-perfect</li>
+        <li><b>Format:</b> sample rates, bit depth, integer or float</li>
+        <li><b>Exclusive access:</b> and which app is holding the device if another one is</li>
+        <li><b>Volume:</b> the device's own control or fixed 0 dB</li>
+        <li><b>Your library:</b> which of your files' rates will be converted, and to what</li>
+        <li><b>Run test:</b> plays digital silence at each rate and times how long your DAC takes to lock, then puts everything back. A MOTU M4 locked at every rate from 44.1 to 192 kHz in 37 to 850 ms.</li>
+      </ul>
+      <p class="scope"><b>Scope:</b> DAC check tests what Ryve sends through macOS. It can't see inside the cable or the DAC.</p>
+      <p>The first time you open Ryve, a five-step setup picks your music and your output, shows each device's verdict, and explains the stamp. Skip any step, run it again from Settings, or do all of it from the keyboard.</p>
+    </div>
+  </article>
+
+  <article class="feature reveal">
+    <span class="num">04</span>
+    <div>
+      <h3>Every lossless format.</h3>
+      <ul class="chips" aria-label="Formats">
+        <li>FLAC</li><li>ALAC</li><li>WAV</li><li>AIFF</li><li>WavPack</li><li>APE</li><li>TTA</li><li>DSF</li><li>DFF</li>
+      </ul>
+      <ul class="checks">
+        <li>DSD64 through DSD512, converted to high-resolution PCM by Ryve's own converter, so any DAC can play them</li>
+        <li>Multichannel files</li>
+        <li>CUE sheets</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="feature reveal">
+    <span class="num">05</span>
+    <div>
+      <h3>Gapless. Always.</h3>
+      <p>Live albums, classical movements and DJ mixes play as one piece. A queue you can actually edit, and seeking that lands where you click.</p>
+    </div>
+  </article>
+
+  <article class="feature reveal">
+    <span class="num">06</span>
+    <div>
+      <h3>Sound tools. All off until you want them.</h3>
+      <ul class="checks">
+        <li><b>Parametric EQ</b> with 12,000+ headphone EQ presets built in, from the open <a href="https://github.com/opra-project/OPRA" rel="noopener">OPRA project</a>. Search for your headphones, preview the curve, apply it; automatic pre-amp keeps a preset from clipping. You can also import AutoEq or Equalizer APO files.</li>
+        <li><b>Crossfeed</b> for headphones</li>
+        <li><b>ReplayGain</b></li>
+        <li><b>Upsampling</b></li>
+        <li><b>Convolution filters</b></li>
+        <li><b>Three volume modes</b> per device: fixed 0 dB, your DAC's hardware volume, or 64-bit dithered digital</li>
+      </ul>
+      <p>Every tool is included. Nothing is an add-on.</p>
+      <p>Turn one on and the stamp changes from <b>0 BITS ALTERED</b> to <b>PROCESSED</b>, so you always know what you're hearing. One click on <b>Bit-perfect only</b> turns every tool off for that output, and clicking it again puts your settings back.</p>
+      <figure class="shot inline">
+        <picture>
+          <source srcset="/screenshots/ryve-nowPlaying-processed-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="/screenshots/ryve-nowPlaying-processed-light.png" alt="Now Playing with the PROCESSED stamp shown when a sound tool is on" width="2360" height="1520" loading="lazy">
+        </picture>
+      </figure>
+    </div>
+  </article>
+
+  <article class="feature reveal">
+    <span class="num">07</span>
+    <div>
+      <h3>Correct your room. Or your headphones.</h3>
+      <dl class="specs terms">
+        <div><dt>Made in</dt><dd>REW · Acourate · rePhase · HeSuVi</dd></div>
+        <div><dt>Files</dt><dd>WAV · AIFF · FLAC · CAF</dd></div>
+        <div><dt>Channels</dt><dd>Mono · L+R · true stereo</dd></div>
+      </dl>
+      <ul class="checks">
+        <li>A filter made at another sample rate is converted for you</li>
+        <li>Automatic headroom stops a correction from clipping</li>
+        <li>Each output device keeps its own filter</li>
+        <li>Turn the filter off and you're back to bit-perfect</li>
+      </ul>
+      <figure class="shot inline square">
+        <img src="/screenshots/ryve-filters-dark.png" alt="Ryve's Filters settings: a convolution filter per output device, automatic headroom, and a note that turning the filter off returns to bit-perfect output" width="1400" height="1376" loading="lazy">
+      </figure>
+    </div>
+  </article>
+
+  <article class="feature reveal">
+    <span class="num">08</span>
+    <div>
+      <h3>Made for the Mac. Only the Mac.</h3>
+      <p>Written in Swift, not ported.</p>
+      <ul class="checks">
+        <li>Media keys</li>
+        <li>Control Centre Now Playing</li>
+        <li>A menu bar player</li>
+        <li>Shortcuts and AppleScript</li>
+        <li>Close the window and the music keeps going</li>
+        <li>A Mini Player window, on <b>⌥⌘M</b></li>
+      </ul>
+      <p>Your Play key plays Ryve, not Music.app. While Ryve is open, it keeps the Play key, your AirPods controls and Control Centre, so Music.app stays closed. You can switch this off in Settings.</p>
+      <figure class="shot inline mini">
+        <picture>
+          <source srcset="/screenshots/ryve-mini-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="/screenshots/ryve-mini-light.png" alt="Ryve's Mini Player playing an AIFF 24/44.1 track, with the 0 BITS ALTERED stamp" width="640" height="594" loading="lazy">
+        </picture>
+        <figcaption>Mini Player, actual size</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="feature reveal">
+    <span class="num">09</span>
+    <div>
+      <h3>Your library, loud and clear.</h3>
+      <p>Albums, artists, songs and your folders as they sit on disk, in a bold layout with huge type and one colour of your choice. Light and dark.</p>
+      <ul>
+        <li><b>Classical:</b> its own Composers view, grouped by composer, then work, then every recording with its performers, conductor and year.</li>
+        <li><b>Smart playlists:</b> fill themselves from rules on format, sample rate, bit depth, true resolution, plays, ratings and more.</li>
+        <li><b>Lyrics:</b> from your own files, from embedded tags or a .lrc file beside the track. Timed lyrics scroll with the song, and a click on a line jumps there. Nothing is fetched online.</li>
+        <li><b>Your tags, respected:</b> Ryve never touches your files unless you ask, and verifies the audio is untouched when it does. Edit tags inside Ryve, or turn on writing them to the files themselves (FLAC, ALAC, AIFF, WAV, WavPack and APE).</li>
+        <li><b>Scale:</b> tested with 250,000-track libraries, and the window stays responsive while Ryve analyses in the background.</li>
+      </ul>
+      <figure class="shot inline">
+        <picture>
+          <source srcset="/screenshots/ryve-album-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="/screenshots/ryve-album-light.png" alt="Ryve album page with a numbered track list, formats and the player bar" width="2360" height="1520" loading="lazy">
+        </picture>
+      </figure>
+    </div>
+  </article>
+  <article class="feature reveal">
+    <span class="num">10</span>
+    <div>
+      <h3>Spots likely fake hi-res.</h3>
+      <p>Ryve analyses every file and flags the ones that probably aren't what they claim:</p>
+      <ul>
+        <li>upsampled from a lower rate</li>
+        <li>made from a low-bitrate lossy source</li>
+        <li>16-bit padded out to 24</li>
+      </ul>
+      <p>A library health report lists every flagged album, along with missing artwork, messy album tags and likely duplicates. A ready-made <b>Suspect Hi-Res</b> smart playlist gathers the flagged files in one place.</p>
+      <p class="scope"><b>Scope:</b> flags are suspicions read from the spectrum and the bits in use, not proof, and Ryve says so. It won't catch every fake: a high-bitrate lossy source, such as AAC at 256 kb/s, can look too much like a real master.</p>
+      <p><b>Find online…</b> on a flagged album looks it up on MusicBrainz and lists matching releases, best match first, each with its reasons, such as "All 5 lengths within 3 s". You pick every change. Nothing is applied on its own. If lookup is off, Ryve first shows exactly what it would send and asks before turning it on.</p>
+      <dl class="specs terms">
+        <div><dt>Default</dt><dd>Off · Settings&nbsp;›&nbsp;Library</dd></div>
+        <div><dt>Sends</dt><dd>Artist · album · track titles · lengths</dd></div>
+        <div><dt>Sources</dt><dd><a href="https://musicbrainz.org" rel="noopener">MusicBrainz</a> (CC0) · <a href="https://coverartarchive.org" rel="noopener">Cover&nbsp;Art&nbsp;Archive</a></dd></div>
+      </dl>
+      <ul class="checks">
+        <li>A checkbox for every field, yours beside MusicBrainz's. Fields you edited yourself start unticked</li>
+        <li>One click undoes the whole album</li>
+        <li>Changes stay in Ryve's library unless you've turned on writing tags to files. Cover embedding is FLAC only, for now</li>
+        <li>No account, and no audio fingerprinting</li>
+      </ul>
+      <figure class="shot inline">
+        <picture>
+          <source srcset="/screenshots/ryve-health-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="/screenshots/ryve-health-light.png" alt="Ryve Health view listing albums flagged for resolution problems, missing artwork, album tags and likely duplicates" width="2360" height="1520" loading="lazy">
+        </picture>
+      </figure>
+    </div>
+  </article>
+
+  <article class="feature reveal">
+    <span class="num">11</span>
+    <div>
+      <p class="soon"><span class="ico i-soon"></span>Coming in 1.1 · included with Ryve</p>
+      <h3>Your iPhone, as a remote.</h3>
+      <p>Ryve Remote controls Ryve on your Mac from your iPhone. Audio always plays from the Mac, untouched; the phone only sends commands.</p>
+      <dl class="specs">
+        <div><dt>Runs on</dt><dd>iPhone<small>iOS 17 or later</small></dd></div>
+        <div><dt>Connection</dt><dd>Your Wi-Fi<small>Direct to the Mac, no server</small></dd></div>
+        <div><dt>Account</dt><dd>None<small>Pair once with a 6-digit code</small></dd></div>
+      </dl>
+      <div class="phones">
+        <figure class="phone"><picture><source srcset="/screenshots/ryve-remote-now-dark.png" media="(prefers-color-scheme: dark)"><img src="/screenshots/ryve-remote-now-light.png" alt="Ryve Remote's Now screen on iPhone, showing the 0 BITS ALTERED, VERIFIED stamp, the signal path, transport controls and the Mac's volume" width="660" height="1434" loading="lazy"></picture><figcaption>Now</figcaption></figure>
+        <figure class="phone"><picture><source srcset="/screenshots/ryve-remote-queue-dark.png" media="(prefers-color-scheme: dark)"><img src="/screenshots/ryve-remote-queue-light.png" alt="Ryve Remote's Queue screen listing the album's tracks with their formats" width="660" height="1434" loading="lazy"></picture><figcaption>Queue</figcaption></figure>
+        <div class="phone-side">
+          <figure class="card"><picture><source srcset="/screenshots/ryve-remote-lockscreen-card-dark.png" media="(prefers-color-scheme: dark)"><img src="/screenshots/ryve-remote-lockscreen-card-light.png" alt="Ryve's Lock Screen player with the 0 BITS ALTERED stamp, progress bar and previous, pause and next buttons" width="1320" height="640" loading="lazy"></picture><figcaption>Lock Screen</figcaption></figure>
+          <figure class="card"><img src="/screenshots/ryve-remote-island.png" alt="Ryve's expanded Dynamic Island player with the 0 BITS ALTERED stamp and transport buttons" width="1206" height="470" loading="lazy"><figcaption>Dynamic Island</figcaption></figure>
+        </div>
+      </div>
+      <ul class="checks">
+        <li>The same <b>0 BITS ALTERED · VERIFIED</b> stamp and signal path as on the Mac</li>
+        <li>Queue: reorder, remove, jump and clear</li>
+        <li>Browse and search your library</li>
+        <li>Volume: your Mac's output volume in dB, where the output supports it</li>
+        <li>Lock Screen and Dynamic Island player with play/pause, previous and next</li>
+        <li>Control Centre buttons for play/pause and next (iOS 18 or later)</li>
+        <li>Siri, Shortcuts and the Action button</li>
+        <li>Forget a paired phone any time on the Mac, in Settings › Remote</li>
+      </ul>
+      <p class="scope"><b>Scope:</b> the remote is off on the Mac until you turn on "Allow Ryve Remote on this network"; nothing listens before that. Both devices need to be on the same network. While the app is in the background, the Lock Screen player catches up when you press a button or open the app.</p>
+    </div>
+  </article>
+</section>
+
+<section id="compare" class="compare">
+  <h2 class="section-title reveal">Ryve vs the field</h2>
+  <p class="lede">BitMuse and Audirvana are good players. Here is where each one stands, honestly, so you can choose.</p>
+  <ul class="legend" aria-label="Key">
+    <li><span class="key win"></span>Ryve leads</li>
+    <li><span class="key them"></span>Ryve doesn't have this yet</li>
+    <li><span class="ico i-yes"></span>Yes</li>
+    <li><span class="ico i-no"></span>No</li>
+    <li><span class="ico i-part"></span>Partly</li>
+    <li><span class="ico i-soon"></span>Coming</li>
+    <li><span class="ico i-na"></span>Not advertised</li>
+  </ul>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of Ryve, BitMuse and Audirvana">
+  <table class="spec">
+    <thead>
+      <tr><th scope="col">Spec</th><th scope="col" class="us">ryve</th><th scope="col">BitMuse</th><th scope="col">Audirvāna</th></tr>
+    </thead>
+    <tbody>
+      <tr class="group"><th colspan="4" scope="colgroup">Cost</th></tr>
+      <tr><th scope="row">Price</th><td class="win">$59 once<small>$39 at launch</small></td><td>$99.95 once</td><td>Studio: $79.99 a year or $7.99 a month<small>Origin: $149.99 once</small></td></tr>
+      <tr><th scope="row">Over three years</th><td class="win">$59</td><td>$99.95</td><td><span data-count="239.97">$239.97</span> (Studio, yearly)</td></tr>
+      <tr><th scope="row">EQ, crossfeed and DSP included</th><td class="i-yes">All of it</td><td class="i-yes"><span class="vh">Yes</span></td><td class="i-part">Studio: included<small>Origin: $89.99 extra</small></td></tr>
+      <tr><th scope="row">Account needed</th><td class="win">None</td><td>None</td><td>Required</td></tr>
+      <tr><th scope="row">Free trial</th><td>14 days</td><td class="them">30 days</td><td class="them">30 days</td></tr>
+      <tr class="group"><th colspan="4" scope="colgroup">Sound</th></tr>
+      <tr><th scope="row">Bit-perfect, exclusive DAC access</th><td class="i-yes"><span class="vh">Yes</span></td><td class="i-yes"><span class="vh">Yes</span></td><td class="i-yes"><span class="vh">Yes</span></td></tr>
+      <tr><th scope="row">Automatic sample-rate switching</th><td class="i-yes"><span class="vh">Yes</span></td><td class="i-yes"><span class="vh">Yes</span></td><td class="i-yes"><span class="vh">Yes</span></td></tr>
+      <tr><th scope="row">Flags likely fake hi-res files</th><td class="i-yes">Library health report</td><td class="i-na"><span class="vh">Not advertised</span></td><td class="i-yes">AudioScan</td></tr>
+      <tr><th scope="row">Proof of bit-perfect output</th><td class="win i-yes">Running checksum of every block sent to the DAC</td><td>Live signal-path indicator</td><td>Signal path view</td></tr>
+      <tr><th scope="row">Per-device sound profiles</th><td class="win i-yes"><span class="vh">Yes</span></td><td class="i-na"><span class="vh">Not advertised</span></td><td class="i-na"><span class="vh">Not advertised</span></td></tr>
+      <tr><th scope="row">DSD files</th><td class="i-yes">DSD64–512, converted to PCM<small>DoP output coming</small></td><td class="them i-yes">DSD64–512, DoP (experimental)</td><td class="them i-yes"><span class="vh">Yes</span></td></tr>
+      <tr><th scope="row">Parametric EQ</th><td class="win i-yes">12,000+ headphone presets built in (OPRA)<small>Plus AutoEq and APO import</small></td><td class="i-yes">6,000+ bundled headphone profiles</td><td class="i-yes">10 bands</td></tr>
+      <tr><th scope="row">Crossfeed</th><td class="i-yes"><span class="vh">Yes</span></td><td class="i-na"><span class="vh">Not advertised</span></td><td class="i-yes"><span class="vh">Yes</span></td></tr>
+      <tr><th scope="row">ReplayGain</th><td class="i-yes"><span class="vh">Yes</span></td><td class="i-na"><span class="vh">Not advertised</span></td><td class="i-yes"><span class="vh">Yes</span></td></tr>
+      <tr><th scope="row">Upsampling</th><td class="i-yes">3 filters</td><td class="i-yes">r8brain</td><td class="i-yes">SoX, r8brain</td></tr>
+      <tr><th scope="row">Convolution (room and headphone correction)</th><td class="i-yes">A filter per device</td><td class="i-yes"><span class="vh">Yes</span></td><td class="i-yes"><span class="vh">Yes</span></td></tr>
+      <tr><th scope="row">Audio Unit plug-ins</th><td class="i-no"><span class="vh">No</span></td><td class="i-na"><span class="vh">Not advertised</span></td><td class="them i-yes">Up to 4</td></tr>
+      <tr class="group"><th colspan="4" scope="colgroup">Mac</th></tr>
+      <tr><th scope="row">Built natively for macOS</th><td class="i-yes">Swift</td><td class="i-yes">SwiftUI</td><td>Shared Mac, Windows and Linux app</td></tr>
+      <tr><th scope="row">Runs on</th><td class="win">macOS 14 or later<small>Apple silicon and Intel</small></td><td>macOS 15 or later<small>Apple silicon only</small></td><td>Apple silicon and Intel</td></tr>
+      <tr><th scope="row">Menu bar player</th><td class="win i-yes"><span class="vh">Yes</span></td><td class="i-na"><span class="vh">Not advertised</span></td><td class="i-na"><span class="vh">Not advertised</span></td></tr>
+      <tr><th scope="row">Shortcuts and AppleScript</th><td class="win i-yes"><span class="vh">Yes</span></td><td class="i-na"><span class="vh">Not advertised</span></td><td class="i-na"><span class="vh">Not advertised</span></td></tr>
+      <tr class="group"><th colspan="4" scope="colgroup">Beyond your files</th></tr>
+      <tr><th scope="row">Streaming</th><td class="i-soon">Qobuz in version 1.1</td><td class="i-no">None</td><td class="them i-yes">Qobuz, TIDAL, HighResAudio, Presto</td></tr>
+      <tr><th scope="row">Phone remote</th><td class="i-soon">iPhone app in version 1.1</td><td class="them i-yes">Web and phone remote</td><td class="them i-yes">iOS and Android apps</td></tr>
+      <tr><th scope="row">Network (UPnP / DLNA) output</th><td class="i-soon">Coming</td><td class="i-na"><span class="vh">Not advertised</span></td><td class="them i-yes"><span class="vh">Yes</span></td></tr>
+      <tr><th scope="row">Windows and Linux</th><td class="i-no"><span class="vh">No</span></td><td class="i-no"><span class="vh">No</span></td><td class="them i-yes"><span class="vh">Yes</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fine">Competitor details come from their own websites (<a href="https://bitmuse.app/compare" rel="noopener">bitmuse.app</a>, <a href="https://audirvana.com/price/" rel="noopener">audirvana.com</a>), checked December 2026. US list prices before tax; other regions differ. A dash means we couldn't find the feature advertised. BitMuse and Audirvāna are trademarks of their owners; Ryve isn't affiliated with either. Spot an error? <a href="mailto:hello@ryve.me">Tell us</a> and we'll fix it within a day.</p>
+</section>
+
+<section id="price" class="price">
+  <h2 class="section-title reveal">Pay once.</h2>
+  <div class="price-card reveal">
+    <p class="big" data-price>$59</p>
+    <p class="launch"><b>Launch price: $39</b> for the first four weeks.</p>
+    <ul>
+      <li>Every feature and sound tool on this page. No paid add-ons</li>
+      <li>All 1.x updates, including Qobuz and the iPhone remote</li>
+      <li>Free download. Try everything free for 14 days</li>
+      <li>No subscription, no account, no tracking</li>
+    </ul>
+    <a class="btn" href="#" aria-disabled="true">Coming soon</a>
+  </div>
+      <figure class="shot unlock reveal">
+        <picture>
+          <source srcset="/screenshots/ryve-unlock-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="/screenshots/ryve-unlock-light.png" alt="The Unlock Ryve screen: one purchase, no subscription, no account, no tracking, with Restore Purchases" width="2360" height="1520" loading="lazy">
+        </picture>
+      </figure>
+</section>
+
+<section id="faq" class="faq">
+  <h2 class="section-title reveal">Questions</h2>
+  <details><summary>What does bit-perfect mean?</summary><p>The numbers in your music file reach your DAC unchanged. macOS normally mixes all audio together and may resample or scale it. Ryve takes the DAC for itself and skips all of that, unless you turn on a sound tool.</p></details>
+  <details><summary>Do I need an expensive DAC?</summary><p>No. Ryve works with your Mac's built-in output, AirPods, or any USB DAC. The more capable your DAC, the more Ryve has to work with. The DAC check in Ryve tells you exactly what yours can do, and what to change.</p></details>
+  <details><summary>Does Ryve stream?</summary><p>Version 1.0 plays files on your Mac and attached drives. Qobuz arrives in 1.1, free for every owner.</p></details>
+  <details><summary>Ryve Remote is stuck on "Connecting". What do I check?</summary><p>Ryve Remote comes with Ryve 1.1. If your iPhone can't reach your Mac, check these in order:</p><ol><li>In Ryve on your Mac, turn on <b>Allow Ryve Remote on this network</b>. It's off until you do, and nothing listens before that.</li><li>Put both on the same home network: not a guest Wi-Fi, and no VPN on either.</li><li>On the iPhone, allow Ryve Remote in Settings&nbsp;› Privacy &amp;&nbsp;Security&nbsp;› Local&nbsp;Network.</li><li>If your Mac's firewall is on, allow incoming connections for Ryve in System&nbsp;Settings&nbsp;› Network&nbsp;› Firewall.</li></ol></details>
+  <details><summary>Does Ryve need the internet?</summary><p>No. Ryve plays, analyses and corrects your music with no connection at all. There's no account to sign in to, and licence checks never interrupt a song. Nothing goes online unless you turn it on, like the optional artwork and tag lookup.</p></details>
+  <details><summary>Can I use my own room or headphone correction?</summary><p>Yes. Export an impulse response from REW, Acourate, rePhase or HeSuVi as WAV, AIFF, FLAC or CAF, then choose it in Settings, Filters. Each output device keeps its own filter.</p></details>
+  <details><summary>Will it change my files?</summary><p>Only if you ask. Tag edits stay in Ryve's library unless you turn on writing them to the files, and then Ryve checks that the audio is bit-identical before it replaces the file. It never moves or renames your files and folders.</p></details>
+  <details><summary>How does the trial work?</summary><p>Download Ryve free and use every feature for 14 days. Then unlock it with a single purchase. Already bought it? Restore Purchases brings it back on another Mac.</p></details>
+  <details><summary>What data do you collect?</summary><p>None. Ryve has no analytics, no account and no ads. See the <a href="/privacy.html">privacy policy</a>.</p></details>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span class="mark">ryve</span>
+  <nav aria-label="Footer">
+    <a href="/how-we-test.html">How we test</a>
+    <a href="/support.html">Support</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="mailto:hello@ryve.me">hello@ryve.me</a>
+  </nav>
+  <div class="shout-pick" role="group" aria-label="Try a shout colour">
+    <span>Shout colour</span>
+    <button type="button" data-c="#e9502b" aria-pressed="true" aria-label="Orange" style="background:#e9502b"></button>
+    <button type="button" data-c="#f2c230" aria-pressed="false" aria-label="Yellow" style="background:#f2c230"></button>
+    <button type="button" data-c="#2f6bff" aria-pressed="false" aria-label="Blue" style="background:#2f6bff"></button>
+    <button type="button" data-c="#1fa463" aria-pressed="false" aria-label="Green" style="background:#1fa463"></button>
+    <button type="button" data-c="#ff5fa2" aria-pressed="false" aria-label="Pink" style="background:#ff5fa2"></button>
+  </div>
+  <p class="fine">© 2026 Ryve. Mac, macOS and AirPods are trademarks of Apple Inc.</p>
+</footer>
+
+</body>
+</html>
