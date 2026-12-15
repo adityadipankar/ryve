@@ -190,42 +190,50 @@
 <section id="compare" class="compare">
   <h2 class="section-title reveal">Ryve vs the field</h2>
   <p class="lede">BitMuse and Audirvana are good players. Here is where each one stands, honestly, so you can choose.</p>
-  <p class="legend"><span class="key win"></span> Ryve leads <span class="key them"></span> Ryve doesn't have this yet</p>
+  <ul class="legend" aria-label="Key">
+    <li><span class="key win"></span>Ryve leads</li>
+    <li><span class="key them"></span>Ryve doesn't have this yet</li>
+    <li><span class="ico i-yes"></span>Yes</li>
+    <li><span class="ico i-no"></span>No</li>
+    <li><span class="ico i-part"></span>Partly</li>
+    <li><span class="ico i-soon"></span>Coming</li>
+    <li><span class="ico i-na"></span>Not advertised</li>
+  </ul>
   <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of Ryve, BitMuse and Audirvana">
-  <table>
+  <table class="spec">
     <thead>
-      <tr><th scope="col"></th><th scope="col" class="us">ryve</th><th scope="col">BitMuse</th><th scope="col">Audirvāna</th></tr>
+      <tr><th scope="col">Spec</th><th scope="col" class="us">ryve</th><th scope="col">BitMuse</th><th scope="col">Audirvāna</th></tr>
     </thead>
     <tbody>
       <tr class="group"><th colspan="4" scope="colgroup">Cost</th></tr>
-      <tr><th scope="row">Price</th><td class="win">$59 once<br><small>$39 at launch</small></td><td>$99.95 once</td><td>Studio: $79.99 a year or $7.99 a month<br><small>Origin: $149.99 once</small></td></tr>
+      <tr><th scope="row">Price</th><td class="win">$59 once<small>$39 at launch</small></td><td>$99.95 once</td><td>Studio: $79.99 a year or $7.99 a month<small>Origin: $149.99 once</small></td></tr>
       <tr><th scope="row">Over three years</th><td class="win">$59</td><td>$99.95</td><td><span data-count="239.97">$239.97</span> (Studio, yearly)</td></tr>
-      <tr><th scope="row">EQ, crossfeed and DSP included</th><td>Yes, all of it</td><td>Yes</td><td>Studio yes. Origin: $89.99 extra</td></tr>
-      <tr><th scope="row">Account needed</th><td class="win">No</td><td>No</td><td>Yes</td></tr>
+      <tr><th scope="row">EQ, crossfeed and DSP included</th><td class="i-yes">All of it</td><td class="i-yes"><span class="vh">Yes</span></td><td class="i-part">Studio: included<small>Origin: $89.99 extra</small></td></tr>
+      <tr><th scope="row">Account needed</th><td class="win">None</td><td>None</td><td>Required</td></tr>
       <tr><th scope="row">Free trial</th><td>14 days</td><td class="them">30 days</td><td class="them">30 days</td></tr>
       <tr class="group"><th colspan="4" scope="colgroup">Sound</th></tr>
-      <tr><th scope="row">Bit-perfect, exclusive DAC access</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Automatic sample-rate switching</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Flags likely fake hi-res files</th><td>Yes, with a library health report</td><td>—</td><td>Yes (AudioScan)</td></tr>
-      <tr><th scope="row">Proof of bit-perfect output</th><td class="win">Running checksum of every block sent to the DAC</td><td>Live signal-path indicator</td><td>Signal path view</td></tr>
-      <tr><th scope="row">Per-device sound profiles</th><td class="win">Yes</td><td>—</td><td>—</td></tr>
-      <tr><th scope="row">DSD files</th><td>DSD64–512, converted to PCM. DoP output coming</td><td class="them">DSD64–512, DoP (experimental)</td><td class="them">Yes</td></tr>
-      <tr><th scope="row">Parametric EQ</th><td class="win">Yes, with 12,000+ headphone presets built in (OPRA), plus AutoEq and APO import</td><td>Yes, with 6,000+ bundled headphone profiles</td><td>10 bands</td></tr>
-      <tr><th scope="row">Crossfeed</th><td>Yes</td><td>—</td><td>Yes</td></tr>
-      <tr><th scope="row">ReplayGain</th><td>Yes</td><td>—</td><td>Yes</td></tr>
-      <tr><th scope="row">Upsampling</th><td>Yes, 3 filters</td><td>Yes (r8brain)</td><td>Yes (SoX, r8brain)</td></tr>
-      <tr><th scope="row">Convolution (room and headphone correction)</th><td>Yes, a filter per device</td><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Audio Unit plug-ins</th><td>No</td><td>—</td><td class="them">Yes, up to 4</td></tr>
+      <tr><th scope="row">Bit-perfect, exclusive DAC access</th><td class="i-yes"><span class="vh">Yes</span></td><td class="i-yes"><span class="vh">Yes</span></td><td class="i-yes"><span class="vh">Yes</span></td></tr>
+      <tr><th scope="row">Automatic sample-rate switching</th><td class="i-yes"><span class="vh">Yes</span></td><td class="i-yes"><span class="vh">Yes</span></td><td class="i-yes"><span class="vh">Yes</span></td></tr>
+      <tr><th scope="row">Flags likely fake hi-res files</th><td class="i-yes">Library health report</td><td class="i-na"><span class="vh">Not advertised</span></td><td class="i-yes">AudioScan</td></tr>
+      <tr><th scope="row">Proof of bit-perfect output</th><td class="win i-yes">Running checksum of every block sent to the DAC</td><td>Live signal-path indicator</td><td>Signal path view</td></tr>
+      <tr><th scope="row">Per-device sound profiles</th><td class="win i-yes"><span class="vh">Yes</span></td><td class="i-na"><span class="vh">Not advertised</span></td><td class="i-na"><span class="vh">Not advertised</span></td></tr>
+      <tr><th scope="row">DSD files</th><td class="i-yes">DSD64–512, converted to PCM<small>DoP output coming</small></td><td class="them i-yes">DSD64–512, DoP (experimental)</td><td class="them i-yes"><span class="vh">Yes</span></td></tr>
+      <tr><th scope="row">Parametric EQ</th><td class="win i-yes">12,000+ headphone presets built in (OPRA)<small>Plus AutoEq and APO import</small></td><td class="i-yes">6,000+ bundled headphone profiles</td><td class="i-yes">10 bands</td></tr>
+      <tr><th scope="row">Crossfeed</th><td class="i-yes"><span class="vh">Yes</span></td><td class="i-na"><span class="vh">Not advertised</span></td><td class="i-yes"><span class="vh">Yes</span></td></tr>
+      <tr><th scope="row">ReplayGain</th><td class="i-yes"><span class="vh">Yes</span></td><td class="i-na"><span class="vh">Not advertised</span></td><td class="i-yes"><span class="vh">Yes</span></td></tr>
+      <tr><th scope="row">Upsampling</th><td class="i-yes">3 filters</td><td class="i-yes">r8brain</td><td class="i-yes">SoX, r8brain</td></tr>
+      <tr><th scope="row">Convolution (room and headphone correction)</th><td class="i-yes">A filter per device</td><td class="i-yes"><span class="vh">Yes</span></td><td class="i-yes"><span class="vh">Yes</span></td></tr>
+      <tr><th scope="row">Audio Unit plug-ins</th><td class="i-no"><span class="vh">No</span></td><td class="i-na"><span class="vh">Not advertised</span></td><td class="them i-yes">Up to 4</td></tr>
       <tr class="group"><th colspan="4" scope="colgroup">Mac</th></tr>
-      <tr><th scope="row">Built natively for macOS</th><td>Yes, Swift</td><td>Yes, SwiftUI</td><td>Shared Mac, Windows and Linux app</td></tr>
-      <tr><th scope="row">Runs on</th><td class="win">macOS 14 or later, Apple silicon and Intel</td><td>macOS 15 or later, Apple silicon only</td><td>Apple silicon and Intel</td></tr>
-      <tr><th scope="row">Menu bar player</th><td class="win">Yes</td><td>—</td><td>—</td></tr>
-      <tr><th scope="row">Shortcuts and AppleScript</th><td class="win">Yes</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">Built natively for macOS</th><td class="i-yes">Swift</td><td class="i-yes">SwiftUI</td><td>Shared Mac, Windows and Linux app</td></tr>
+      <tr><th scope="row">Runs on</th><td class="win">macOS 14 or later<small>Apple silicon and Intel</small></td><td>macOS 15 or later<small>Apple silicon only</small></td><td>Apple silicon and Intel</td></tr>
+      <tr><th scope="row">Menu bar player</th><td class="win i-yes"><span class="vh">Yes</span></td><td class="i-na"><span class="vh">Not advertised</span></td><td class="i-na"><span class="vh">Not advertised</span></td></tr>
+      <tr><th scope="row">Shortcuts and AppleScript</th><td class="win i-yes"><span class="vh">Yes</span></td><td class="i-na"><span class="vh">Not advertised</span></td><td class="i-na"><span class="vh">Not advertised</span></td></tr>
       <tr class="group"><th colspan="4" scope="colgroup">Beyond your files</th></tr>
-      <tr><th scope="row">Streaming</th><td>Qobuz in version 1.1</td><td>None</td><td class="them">Qobuz, TIDAL, HighResAudio, Presto</td></tr>
-      <tr><th scope="row">Phone remote</th><td>iPhone app in version 1.1</td><td class="them">Web and phone remote</td><td class="them">iOS and Android apps</td></tr>
-      <tr><th scope="row">Network (UPnP / DLNA) output</th><td>Coming</td><td>—</td><td class="them">Yes</td></tr>
-      <tr><th scope="row">Windows and Linux</th><td>No</td><td>No</td><td class="them">Yes</td></tr>
+      <tr><th scope="row">Streaming</th><td class="i-soon">Qobuz in version 1.1</td><td class="i-no">None</td><td class="them i-yes">Qobuz, TIDAL, HighResAudio, Presto</td></tr>
+      <tr><th scope="row">Phone remote</th><td class="i-soon">iPhone app in version 1.1</td><td class="them i-yes">Web and phone remote</td><td class="them i-yes">iOS and Android apps</td></tr>
+      <tr><th scope="row">Network (UPnP / DLNA) output</th><td class="i-soon">Coming</td><td class="i-na"><span class="vh">Not advertised</span></td><td class="them i-yes"><span class="vh">Yes</span></td></tr>
+      <tr><th scope="row">Windows and Linux</th><td class="i-no"><span class="vh">No</span></td><td class="i-no"><span class="vh">No</span></td><td class="them i-yes"><span class="vh">Yes</span></td></tr>
     </tbody>
   </table>
   </div>
