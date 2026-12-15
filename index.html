@@ -12,32 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
-:root{--paper:#dcd8cf;--ink:#0c0c0c;--mute:#55534e;--shout:#e9502b;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;--display:"HelveticaNeue-CondensedBlack","Helvetica Neue Condensed Black","Arial Narrow",var(--sans)}
-@media (prefers-color-scheme:dark){:root{--paper:#1c1b19;--ink:#eceae4;--mute:#a8a49c}}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:880px;margin:0 auto;padding:64px 32px}
-.mark{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(96px,18vw,200px);line-height:.85;letter-spacing:-.04em}
-.mark span{color:var(--shout)}
-.line{margin:clamp(40px,5vw,64px) 0 0;max-width:30ch;font-size:clamp(22px,2.6vw,28px);line-height:1.35;font-weight:500;letter-spacing:-.005em}
-.soon{display:inline-flex;align-items:center;gap:12px;margin:28px 0 0;font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.soon::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--shout);animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.25}}
-.meta{margin:48px 0 0;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);font-size:15px;line-height:1.6;color:var(--mute)}
-.meta a{color:var(--ink)}
-footer{display:flex;gap:24px;justify-content:center;padding:24px 32px 32px;font-size:14px}
-footer a,.meta a{text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
-footer a{color:var(--mute)}
-a:hover{color:var(--shout);border-color:var(--shout)}
-@media (prefers-reduced-motion:reduce){.soon::before{animation:none}}
-</style>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="standin">
 <main>
-  <h1 class="mark">ryve<span>.</span></h1>
-  <p class="line">A bit-perfect music player for your lossless library, made only for the Mac.</p>
+  <h1>ryve<span>.</span></h1>
+  <p class="lede">A bit-perfect music player for your lossless library, made only for the Mac.</p>
   <p class="soon">Coming soon</p>
   <p class="meta">macOS 14 or later · Apple silicon and Intel<br>Questions: <a href="mailto:hello@ryve.me">hello@ryve.me</a></p>
 </main>

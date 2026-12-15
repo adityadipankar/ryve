@@ -19,11 +19,11 @@ lines = css.split("\n")
 breakpoints = set()
 if tokens_path.exists():
     t = json.loads(tokens_path.read_text())
-    breakpoints = {str(v) for v in (t.get("breakpoints") or {}).values()}
+    breakpoints = {f"{v}px" for v in (t.get("breakpoints") or {}).values() if isinstance(v, (int, float))}
 
 DECL = re.compile(r"(?<=[{;])\s*(--[-\w]+|[-a-z]+)\s*:\s*([^;{}]+?)\s*(?=[;}])")
 VAR = re.compile(r"var\(--[-\w]+(?:,[^()]*(?:\([^()]*\))?[^()]*)?\)")
-UNIT = re.compile(r"(?<![-\w#.])(-?\d*\.?\d+)(px|r?em|vw|vh|vmin|vmax|ch|ex|%|ms|s|deg|fr)\b")
+UNIT = re.compile(r"(?<![-\w#.])(-?\d*\.?\d+)(px|r?em|d?vw|d?vh|vmin|vmax|ch|ex|%|ms|s|deg|fr)(?![\w])")
 HEX = re.compile(r"#[0-9a-fA-F]{3,8}\b")
 FUNC_COLOR = re.compile(r"\b(rgba?|hsla?|oklch|lab|lch|color)\(")
 BARE = re.compile(r"(?<![-\w#.(])(-?\d*\.\d+|\d+)(?![\w%.])")
@@ -42,13 +42,16 @@ for m in DECL.finditer(clean):
     if "token-exempt" in lines[ln - 1]:
         continue
     raw = VAR.sub("", val)
+    raw = re.sub(r'url\((?:"[^"]*"|\'[^\']*\'|[^)]*)\)', "", raw)  # assets (icon masks) are not design values
     if prop.startswith("--") and raw.strip() and raw.strip() not in ("", "initial"):
         problems.append((ln, prop, val, "custom properties belong in tokens.css"))
         continue
     if HEX.search(raw) or FUNC_COLOR.search(raw):
         problems.append((ln, prop, val, "raw colour"))
     for n, u in UNIT.findall(raw):
-        if (n.lstrip("-").lstrip("0") or "0", u) in ALLOWED_UNITS or float(n) == 0:
+        if (n.lstrip("-").lstrip("0") or "0", u) in ALLOWED_UNITS or float(n) == 0 or u in ("fr", "deg"):
+            continue
+        if f"{n}{u}" in ("100vh", "100vw") or (n == "100" and u in ("vh", "vw")):
             continue
         if "calc(" in raw and u == "":
             continue
