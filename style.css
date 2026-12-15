@@ -1,13 +1,13 @@
 /* ryve — Poster theme: huge type, hard black rules, one orange shout */
 :root{
-  --ink:#0c0c0c; --paper:#eceae4; --shout:#e9502b; --mute:#555;
+  --ink:#0c0c0c; --paper:#dcd8cf; --shout:#e9502b; --mute:#4f4d48;
   --rule:4px solid var(--ink);
   --sans:"Helvetica Neue",Helvetica,"Inter",Arial,system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,monospace;
   --display:"HelveticaNeue-CondensedBlack","Helvetica Neue Condensed Black","Arial Narrow",var(--sans);
 }
 @media (prefers-color-scheme:dark){
-  :root{--ink:#eceae4;--paper:#0e0e0d;--mute:#a8a49c}
+  :root{--ink:#eceae4;--paper:#1c1b19;--mute:#a8a49c}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
