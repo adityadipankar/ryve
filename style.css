@@ -235,7 +235,7 @@ tbody tr:not(.group):hover{background:color-mix(in srgb,var(--shout) 14%,transpa
 .phones{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr);gap:28px;align-items:start;margin:28px 0 20px;max-width:1000px}
 .phones figure{margin:0}
 .phones figcaption{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin-top:12px}
-.phone img{display:block;width:100%;height:auto;border-radius:15.4%/7.1%;box-shadow:0 0 0 4px var(--ink);transition:transform .25s ease,box-shadow .25s ease}
+.phone img{display:block;width:100%;height:auto;border-radius:14.1%/6.5%;box-shadow:0 0 0 4px var(--ink);transition:transform .25s ease,box-shadow .25s ease}
 .phone:hover img{transform:translate(-3px,-3px);box-shadow:0 0 0 4px var(--ink),7px 7px 0 4px var(--shout)}
 .phone-side{display:grid;gap:28px}
 .card img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 0 0 4px var(--ink)}
