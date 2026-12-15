@@ -99,6 +99,8 @@ td.them{font-weight:700}
 
 .doc{max-width:760px}
 .doc h1{font-size:clamp(48px,8vw,96px);letter-spacing:-.06em;line-height:.9;margin:64px 0 32px}
+.doc li{margin:8px 0}
+.doc ul{padding-left:22px}
 .doc h2{font-size:28px;letter-spacing:-.03em;border-top:2px solid var(--ink);padding-top:16px;margin-top:40px}
 .price-card .launch{margin:0;font-size:18px}
 .price-card .launch b{background:var(--shout);color:#0b0b0b;padding:2px 6px}
@@ -157,3 +159,5 @@ td.them::before{content:"";display:inline-block;width:10px;height:10px;border:2p
 .legend .key.win{background:var(--shout)}
 .legend .key.them{border:2px solid var(--ink);margin-left:14px}
 .price .shot.unlock{margin-top:40px;max-width:900px}
+.feature p.proof a{color:var(--shout);font-weight:900;white-space:nowrap}
+.feature p.proof a::after{content:" \2192"}

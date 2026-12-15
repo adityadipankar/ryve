@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we test — ryve</title>
+<meta name="description" content="How Ryve checks its own output while you listen, how every build is tested, and what we don't claim.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="bar"><a class="mark" href="/">ryve</a><nav aria-label="Main"><a class="btn small" href="/#price">Get ryve</a></nav></header>
+<main class="doc">
+<h1>How we test</h1>
+<p>How Ryve checks its own output, how we test each build, and what we don't claim. Figures are from build 9 and later, December 2026.</p>
+
+<h2>What "bit-perfect" means in Ryve</h2>
+<p>Ryve calls playback bit-perfect only when all of these hold:</p>
+<ul>
+  <li>the device runs at the file's own sample rate;</li>
+  <li>no Ryve processing is on: EQ, filters, crossfeed, ReplayGain, digital volume, upsampling or downmix;</li>
+  <li>the samples reach Core Audio unchanged, in a format that can carry them (integer, or 32-bit float for sources of 24 bits or fewer, which is exact);</li>
+  <li>the live check below agrees.</li>
+</ul>
+<p>If any of these fails, Ryve says <b>Processed</b> and names what changed and why, for example "Resampled to 96 kHz: the device can't play 192 kHz".</p>
+
+<h2>The live check</h2>
+<ul>
+  <li>The decoder writes samples into a lock-free ring buffer and keeps a running checksum (FNV-1a) of every byte it writes.</li>
+  <li>The Core Audio callback keeps its own running checksum of the bytes it hands to the device. With straight channel routing, it hashes the output buffer itself.</li>
+  <li>Every 16,384 frames (about 0.37 s at 44.1 kHz) the two are compared at the same frame. A match proves those frames reached Core Audio byte-identical to what the decoder produced. A mismatch turns the stamp to <b>Integrity failed</b> and counts the changed blocks.</li>
+  <li>At the end of a track, Ryve also checks that every frame written was played, with no underruns.</li>
+</ul>
+<p>The stamp shows <b>Verified</b> with the length of audio proven so far. Seeking restarts the count.</p>
+<p><b>Scope:</b> this proves what Ryve handed to macOS's audio layer. It can't see inside the USB link or the DAC. Exclusive (hog) mode and integer formats are used where the device offers them, so nothing else on the Mac mixes into the stream.</p>
+
+<h2>Every build: the regression run</h2>
+<p>A command-line test plays every file in a fixed test set through the real engine, to the end, on a real device. It reports the format chosen, the device's actual rate, any processing and the integrity result.</p>
+<ul>
+  <li><b>Test set:</b> 7 codecs (FLAC, ALAC, WAV, AIFF, WavPack, Monkey's Audio, TTA) × 6 rates (44.1 to 192 kHz) × 16 and 24 bits, which is 84 PCM files, plus DSD64, 128, 256 and 512 in DSF and DFF (8 files). 92 files in all, generated as quiet tones.</li>
+  <li><b>Safety:</b> two test runs never hold the device at once, the output is checked to be muted, and the device's rate and mute state are restored afterwards. No test changes the listener's volume.</li>
+  <li><b>Build 9 and later, MacBook Pro speakers (muted):</b> 92 of 92 played to the end with matching checksums. 56 were bit-perfect: every codec at 44.1, 48, 88.2 and 96 kHz, both depths. The other 36 were correctly reported as converted: 176.4 and 192 kHz, which the built-in speakers can't play, and DSD converted to PCM.</li>
+  <li><b>Earlier run on a MOTU M4 (USB, 24-bit integer, exclusive):</b> all 84 PCM files bit-perfect at their native rates, with no underruns.</li>
+</ul>
+
+<h2>Automated tests</h2>
+<ul>
+  <li><b>Engine: 88 tests</b> covering playback through the engine, DSD conversion, sound tools (EQ, convolution, volume), true-resolution detection, CUE sheets, tag editing and writing, folder browsing, smart playlists and classical grouping.</li>
+  <li><b>App: 18 tests</b> of the licence gate, the trial, App Store purchases and the OPRA headphone presets.</li>
+  <li>The App Store build is compiled on every change, so code that only runs in the sandbox can't quietly break.</li>
+</ul>
+
+<h2>Writing tags to files</h2>
+<p>Off by default. Each write goes to a hidden copy first. Ryve decodes the copy and checks that its audio matches the original's (MD5), reads the tags back, then swaps the copy in atomically. Tests check that the file keeps its name, permissions, owner, creation date, Finder tags, comments, other extended attributes and access lists. Locked files are refused, and a copy left behind by a crash is removed at next launch.</p>
+
+<h2>Reliability</h2>
+<ul>
+  <li>A synthetic 250,000-track library scans from cold in 48 s and rescans with no changes in 8.7 s, peaking at 0.56 GB of memory during the scan.</li>
+  <li>Missing drives, sleep and wake, and unplugging and replugging a DAC are simulated in the app. Ryve pauses, says "output lost", never resumes by itself, and resumes bit-perfect when you press Play.</li>
+</ul>
+
+<h2>Checked by hand</h2>
+<p>Some things can't be automated honestly: real sleep and wake, physically unplugging a DAC, and real media keys. They're on a hand-check list for every pre-release build, and we say which ones haven't been done yet.</p>
+
+<h2>What we don't claim</h2>
+<ul>
+  <li>Bit-perfect output past macOS's audio layer. We don't measure the DAC's input.</li>
+  <li>That Ryve is the only player that checks its output.</li>
+  <li>That bit-perfect sounds different. It means Ryve changed nothing.</li>
+</ul>
+<p>Questions about any of this? Write to <a href="mailto:hello@ryve.me">hello@ryve.me</a>.</p>
+</main>
+<footer class="foot"><span class="mark">ryve</span><nav aria-label="Footer"><a href="/how-we-test.html">How we test</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a></nav></footer>
+</body>
+</html>
