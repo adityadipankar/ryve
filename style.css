@@ -233,3 +233,5 @@ tbody tr:not(.group):hover{background:color-mix(in srgb,var(--shout) 14%,transpa
 .specs dd{margin:6px 0 0;font-family:var(--display);font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.05;letter-spacing:0}
 .specs dd small{display:block;margin-top:6px;font-family:var(--mono);font-size:11.5px;font-weight:400;letter-spacing:.02em;color:var(--mute)}
 @media (max-width:600px){.specs{grid-template-columns:repeat(2,1fr)}.specs div:nth-last-child(-n+3){border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}.specs div:nth-last-child(-n+2){border-bottom:0}.tech h2::before{width:44px}}
+.feature p.soon{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--shout)}
+.feature p.soon .ico{width:13px;height:13px}
