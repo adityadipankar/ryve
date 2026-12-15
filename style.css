@@ -58,7 +58,8 @@ main,.bar,.foot{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 .feature{display:grid;grid-template-columns:120px 1fr;gap:24px;border-top:2px solid var(--ink);padding:32px 0}
 .num{font-family:var(--mono);font-size:22px;color:var(--shout);font-weight:700}
 .feature h3{font-family:var(--display);font-size:clamp(28px,3.4vw,48px);line-height:1.05;letter-spacing:.005em;margin:0 0 14px;font-weight:900}
-.feature p{margin:0;max-width:62ch;font-size:19px}
+.feature p{margin:0;max-width:70ch;font-family:var(--mono);font-size:15px;line-height:1.75;letter-spacing:.01em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.feature p b{color:var(--ink);font-weight:700}
 @media (max-width:640px){.feature{grid-template-columns:1fr;gap:8px}}
 
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:40px 24px;margin-top:64px;align-items:start}
@@ -138,7 +139,7 @@ tr.group th{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em
 .doc h2{font-size:28px;letter-spacing:0;border-top:2px solid var(--ink);padding-top:16px;margin-top:40px}
 .price-card .launch{margin:0;font-size:18px}
 .price-card .launch b{background:var(--shout);color:#0b0b0b;padding:2px 6px}
-.feature p.proof{margin-top:14px;border-left:0;padding:14px 16px;background:var(--ink);color:var(--paper)}
+.feature p.proof{margin-top:18px;border-left:0;padding:16px 18px;background:var(--ink);color:var(--paper)}
 .feature p.proof b{color:var(--shout)}
 .feature p+p{margin-top:14px}
 .feature .shot.inline{margin-top:24px;max-width:760px}
