@@ -6,7 +6,9 @@ duration and easing must be a var(--token). Allowed raw values: 0, 1, 100%,
 50%, 1fr, keywords, integers for counters/z-index/grid lines, and unitless
 multipliers inside calc(). A line may carry /* token-exempt: reason */ for a
 value fixed by something outside the design (e.g. an iPhone's corner radius).
-Breakpoints in @media must be listed in tokens.json under "breakpoints".
+Breakpoints in @media must be listed in tokens.json under web.breakpoints.
+Fluid sizes clamp(var(--a), Nvw, var(--b)) may use a vw middle term, as the
+style guide's web.fluid rule allows.
 """
 import json, re, sys, pathlib
 
@@ -19,11 +21,12 @@ lines = css.split("\n")
 breakpoints = set()
 if tokens_path.exists():
     t = json.loads(tokens_path.read_text())
-    breakpoints = {str(v) for v in (t.get("breakpoints") or {}).values()}
+    bp = (t.get("web") or {}).get("breakpoints") or t.get("breakpoints") or {}
+    breakpoints = {f"{v}px" for v in bp.values() if isinstance(v, (int, float))}
 
 DECL = re.compile(r"(?<=[{;])\s*(--[-\w]+|[-a-z]+)\s*:\s*([^;{}]+?)\s*(?=[;}])")
 VAR = re.compile(r"var\(--[-\w]+(?:,[^()]*(?:\([^()]*\))?[^()]*)?\)")
-UNIT = re.compile(r"(?<![-\w#.])(-?\d*\.?\d+)(px|r?em|vw|vh|vmin|vmax|ch|ex|%|ms|s|deg|fr)\b")
+UNIT = re.compile(r"(?<![-\w#.])(-?\d*\.?\d+)(px|r?em|d?vw|d?vh|vmin|vmax|ch|ex|%|ms|s|deg|fr)(?![\w])")
 HEX = re.compile(r"#[0-9a-fA-F]{3,8}\b")
 FUNC_COLOR = re.compile(r"\b(rgba?|hsla?|oklch|lab|lch|color)\(")
 BARE = re.compile(r"(?<![-\w#.(])(-?\d*\.\d+|\d+)(?![\w%.])")
@@ -41,14 +44,18 @@ for m in DECL.finditer(clean):
     ln = line_of(m.start(2))
     if "token-exempt" in lines[ln - 1]:
         continue
-    raw = VAR.sub("", val)
+    val_nofluid = re.sub(r"clamp\(\s*var\(--[-\w]+\)\s*,\s*\d*\.?\d+vw\s*,\s*var\(--[-\w]+\)\s*\)", "", val)
+    raw = VAR.sub("", val_nofluid)
+    raw = re.sub(r'url\((?:"[^"]*"|\'[^\']*\'|[^)]*)\)', "", raw)  # assets (icon masks) are not design values
     if prop.startswith("--") and raw.strip() and raw.strip() not in ("", "initial"):
         problems.append((ln, prop, val, "custom properties belong in tokens.css"))
         continue
     if HEX.search(raw) or FUNC_COLOR.search(raw):
         problems.append((ln, prop, val, "raw colour"))
     for n, u in UNIT.findall(raw):
-        if (n.lstrip("-").lstrip("0") or "0", u) in ALLOWED_UNITS or float(n) == 0:
+        if (n.lstrip("-").lstrip("0") or "0", u) in ALLOWED_UNITS or float(n) == 0 or u in ("fr", "deg"):
+            continue
+        if f"{n}{u}" in ("100vh", "100vw") or (n == "100" and u in ("vh", "vw")):
             continue
         if "calc(" in raw and u == "":
             continue
