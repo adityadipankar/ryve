@@ -1,4 +1,4 @@
-/* Generated from tokens.json 2.0.0 by .github/scripts/build_tokens.py. Do not edit. */
+/* Generated from tokens.json 2.1.0 by .github/scripts/build_tokens.py. Do not edit. */
 /* Breakpoints (use in @media): narrow 600px, wide 900px */
 :root{
   --font-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
@@ -66,6 +66,8 @@
   --layout-block-gap:32px;
   --size-touch:44px;
   --layout-doc-width:760px;
+  --logo-aspect:884 / 201;
+  --logo-min-width:72px;
   --measure-reading:70ch;
   --measure-fine:80ch;
   --measure-lede:34ch;

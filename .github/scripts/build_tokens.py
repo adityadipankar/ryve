@@ -83,6 +83,9 @@ v["layout-section-gap"] = f"{lay['sectionGap']}px"
 v["layout-block-gap"] = f"{lay['blockGap']}px"
 v["size-touch"] = f"{web['touch']}px"
 if "docWidth" in web: v["layout-doc-width"] = f"{web['docWidth']}px"
+logo = t.get("logo") or {}
+if "wordmarkAspect" in logo: v["logo-aspect"] = logo["wordmarkAspect"].replace(":", " / ")
+if "minWordmarkWidth" in logo: v["logo-min-width"] = f"{logo['minWordmarkWidth']}px"
 for name, m in (web.get("measure") or {}).items():
     v[f"measure-{name}"] = m
 

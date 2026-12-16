@@ -254,3 +254,9 @@ body.standin{display:flex;flex-direction:column;min-height:100vh}
 .standin footer a,.standin .meta a{text-decoration:none;border-bottom:var(--rule-hair) solid var(--c-hairline)}
 .standin footer a{color:var(--c-text2)}
 .standin a:hover{color:var(--c-shout-text);border-color:var(--c-accent)}
+
+/* Logo: Aditya's wordmark (shared logo kit), ink with the E's last dot in the accent */
+.logo{display:block;width:auto;height:var(--fs-24);min-width:var(--logo-min-width);aspect-ratio:var(--logo-aspect);fill:currentColor}
+.logo-dot{fill:var(--c-accent)}
+.mark:has(.logo){display:block;line-height:0}
+.standin .mark .logo{width:100%;height:auto}
