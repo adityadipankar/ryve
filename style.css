@@ -260,3 +260,4 @@ body.standin{display:flex;flex-direction:column;min-height:100vh}
 .logo-dot{fill:var(--c-accent)}
 .mark:has(.logo){display:block;line-height:0}
 .standin .mark .logo{width:100%;height:auto}
+.foot .logo{height:var(--fs-20)}
