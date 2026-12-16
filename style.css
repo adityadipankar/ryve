@@ -261,3 +261,6 @@ body.standin{display:flex;flex-direction:column;min-height:100vh}
 .mark:has(.logo){display:block;line-height:0}
 .standin .mark .logo{width:100%;height:auto}
 .foot .logo{height:var(--fs-20)}
+/* 1.0 App Store captures: cropped to the window content, so square frames */
+.shot.flat,.shot.flat img{border-radius:0}
+[hidden]{display:none!important}

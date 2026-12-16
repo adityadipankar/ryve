@@ -41,7 +41,7 @@
 
   // Round each screenshot frame to match the macOS window corner inside it.
   // Every capture has a 35 px window corner at its own pixel size.
-  var WIN_R = 35, shots = document.querySelectorAll('.shot img');
+  var WIN_R = 35, shots = document.querySelectorAll('.shot:not(.flat) img');
   function fitCorner(img){
     if (!img.naturalWidth || !img.clientWidth) return;
     img.closest('.shot').style.setProperty('--r', (WIN_R * img.clientWidth / img.naturalWidth).toFixed(2) + 'px');
