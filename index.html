@@ -246,13 +246,13 @@
   <article class="feature reveal">
     <span class="num">11</span>
     <div>
-      <p class="soon"><span class="ico i-soon"></span>Coming soon · included with Ryve</p>
+      <p class="soon"><span class="ico i-soon"></span>Coming in 1.1 · included with Ryve</p>
       <h3>Your iPhone, as a remote.</h3>
-      <p>Ryve Remote controls Ryve on your Mac from your iPhone. Audio always plays from the Mac, untouched; the phone only sends commands.</p>
+      <p>Ryve Remote will control Ryve on your Mac from your iPhone. Audio always plays from the Mac, untouched; the phone only sends commands.</p>
       <dl class="specs">
         <div><dt>Runs on</dt><dd>iPhone<small>iOS 17 or later</small></dd></div>
         <div><dt>Connection</dt><dd>Your Wi-Fi<small>Direct to the Mac, no server</small></dd></div>
-        <div><dt>Account</dt><dd>None<small>Pair once with a 6-digit code</small></dd></div>
+        <div><dt>Account</dt><dd>None</dd></div>
       </dl>
       <div class="phones">
         <figure class="phone"><picture><source srcset="/screenshots/ryve-remote-now-dark.png" media="(prefers-color-scheme: dark)"><img src="/screenshots/ryve-remote-now-light.png" alt="Ryve Remote's Now screen on iPhone, showing the 0 BITS ALTERED, VERIFIED stamp, the signal path, transport controls and the Mac's volume" width="660" height="1434" loading="lazy"></picture><figcaption>Now</figcaption></figure>
@@ -270,9 +270,8 @@
         <li>Lock Screen and Dynamic Island player with play/pause, previous and next</li>
         <li>Control Centre buttons for play/pause and next (iOS 18 or later)</li>
         <li>Siri, Shortcuts and the Action button</li>
-        <li>Forget a paired phone any time on the Mac, in Settings › Remote</li>
       </ul>
-      <p class="scope"><b>Scope:</b> the remote is off on the Mac until you turn on "Allow Ryve Remote on this network"; nothing listens before that. Both devices need to be on the same network. While the app is in the background, the Lock Screen player catches up when you press a button or open the app.</p>
+      <p class="scope"><b>Scope:</b> Ryve Remote needs Ryve 1.1 on your Mac, a free update. Ryve 1.0 can't be controlled from an iPhone.</p>
     </div>
   </article>
 </section>
@@ -321,7 +320,7 @@
       <tr><th scope="row">Shortcuts and AppleScript</th><td class="win i-yes"><span class="vh">Yes</span></td><td class="i-na"><span class="vh">Not advertised</span></td><td class="i-na"><span class="vh">Not advertised</span></td></tr>
       <tr class="group"><th colspan="4" scope="colgroup">Beyond your files</th></tr>
       <tr><th scope="row">Streaming</th><td class="i-soon">Qobuz planned</td><td class="i-no">None</td><td class="them i-yes">Qobuz, TIDAL, HighResAudio, Presto</td></tr>
-      <tr><th scope="row">Phone remote</th><td class="i-soon">iPhone app coming</td><td class="them i-yes">Web and phone remote</td><td class="them i-yes">iOS and Android apps</td></tr>
+      <tr><th scope="row">Phone remote</th><td class="i-soon">iPhone app in 1.1</td><td class="them i-yes">Web and phone remote</td><td class="them i-yes">iOS and Android apps</td></tr>
       <tr><th scope="row">Network (UPnP / DLNA) output</th><td class="i-soon">Coming</td><td class="i-na"><span class="vh">Not advertised</span></td><td class="them i-yes"><span class="vh">Yes</span></td></tr>
       <tr><th scope="row">Windows and Linux</th><td class="i-no"><span class="vh">No</span></td><td class="i-no"><span class="vh">No</span></td><td class="them i-yes"><span class="vh">Yes</span></td></tr>
     </tbody>
@@ -350,7 +349,6 @@
   <details><summary>What does bit-perfect mean?</summary><p>The numbers in your music file reach your DAC unchanged. macOS normally mixes all audio together and may resample or scale it. Ryve takes the DAC for itself and skips all of that, unless you turn on a sound tool.</p></details>
   <details><summary>Do I need an expensive DAC?</summary><p>No. Ryve works with your Mac's built-in output, AirPods, or any USB DAC. The more capable your DAC, the more Ryve has to work with. The DAC check in Ryve tells you exactly what yours can do, and what to change.</p></details>
   <details><summary>Does Ryve stream?</summary><p>Version 1.0 plays files on your Mac and attached drives. Qobuz streaming is planned for a free update.</p></details>
-  <details><summary>Ryve Remote is stuck on "Connecting". What do I check?</summary><p>Ryve Remote is coming soon, included with Ryve. If your iPhone can't reach your Mac, check these in order:</p><ol><li>In Ryve on your Mac, turn on <b>Allow Ryve Remote on this network</b>. It's off until you do, and nothing listens before that.</li><li>Put both on the same home network: not a guest Wi-Fi, and no VPN on either.</li><li>On the iPhone, allow Ryve Remote in Settings&nbsp;› Privacy &amp;&nbsp;Security&nbsp;› Local&nbsp;Network.</li><li>If your Mac's firewall is on, allow incoming connections for Ryve in System&nbsp;Settings&nbsp;› Network&nbsp;› Firewall.</li></ol></details>
   <details><summary>Does Ryve need the internet?</summary><p>No. Ryve plays, analyses and corrects your music with no connection at all. There's no account to sign in to, and licence checks never interrupt a song. Nothing goes online unless you turn it on, like the optional artwork and tag lookup.</p></details>
   <details><summary>Can I use my own room or headphone correction?</summary><p>Yes. Export an impulse response from REW, Acourate, rePhase or HeSuVi as WAV, AIFF, FLAC or CAF, then choose it in Settings, Filters. Each output device keeps its own filter.</p></details>
   <details><summary>Will it change my files?</summary><p>Only if you ask. Tag edits stay in Ryve's library unless you turn on writing them to the files, and then Ryve checks that the audio is bit-identical before it replaces the file. It never moves or renames your files and folders.</p></details>
