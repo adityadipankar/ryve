@@ -1,17 +1,19 @@
 /* ryve — Poster theme: huge type, hard black rules, one orange shout */
 :root{
-  --ink:#0c0c0c; --paper:#dcd8cf; --shout:#e9502b; --mute:#4f4d48;
+  --ink:#0c0c0c; --paper:#dcd8cf; --shout:#e9502b; --mute:#4f4d48; --text:#1f1e1b;
   --rule:4px solid var(--ink);
   --sans:"Helvetica Neue",Helvetica,"Inter",Arial,system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,monospace;
   --display:"HelveticaNeue-CondensedBlack","Helvetica Neue Condensed Black","Arial Narrow",var(--sans);
 }
 @media (prefers-color-scheme:dark){
-  :root{--ink:#eceae4;--paper:#1c1b19;--mute:#a8a49c}
+  :root{--ink:#eceae4;--paper:#1c1b19;--mute:#a8a49c;--text:#dedbd3}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+:is(h1,h2,h3,h4,summary){text-wrap:balance}
+:is(p,li,dd,figcaption){text-wrap:pretty}
 a{color:inherit;text-underline-offset:3px}
 a:hover{color:var(--shout)}
 main,.bar,.foot{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
@@ -58,7 +60,7 @@ main,.bar,.foot{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 .feature{display:grid;grid-template-columns:120px 1fr;gap:24px;border-top:2px solid var(--ink);padding:32px 0}
 .num{font-family:var(--mono);font-size:22px;color:var(--shout);font-weight:700}
 .feature h3{font-family:var(--display);font-size:clamp(28px,3.4vw,48px);line-height:1.05;letter-spacing:.005em;margin:0 0 14px;font-weight:900}
-.feature p{margin:0;max-width:70ch;font-family:var(--mono);font-size:15px;line-height:1.75;letter-spacing:.01em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.feature p{margin:0;max-width:70ch;font-family:var(--mono);font-size:15px;line-height:1.75;letter-spacing:.01em;color:var(--text)}
 .feature p b{color:var(--ink);font-weight:700}
 @media (max-width:640px){.feature{grid-template-columns:1fr;gap:8px}}
 
@@ -118,9 +120,9 @@ tr.group th{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em
 .faq summary::after{content:"+";margin-left:auto;padding-left:24px;font-family:var(--mono);font-weight:400;color:var(--shout)}
 .faq details[open] summary::after{content:"–"}
 .faq summary:hover{color:var(--shout)}
-.faq p{margin:14px 0 4px 56px;max-width:72ch;padding-left:16px;border-left:2px solid color-mix(in srgb,var(--ink) 18%,transparent);font-family:var(--mono);font-size:14px;line-height:1.7;letter-spacing:.01em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.faq p{margin:14px 0 4px 56px;max-width:72ch;padding-left:16px;border-left:2px solid color-mix(in srgb,var(--ink) 18%,transparent);font-family:var(--mono);font-size:14px;line-height:1.7;letter-spacing:.01em;color:var(--text)}
 .faq details[open] :is(p,ol){animation:faq-in .25s ease-out}
-.faq ol{margin:6px 0 4px 56px;max-width:72ch;padding:0 0 0 16px;border-left:2px solid color-mix(in srgb,var(--ink) 18%,transparent);list-style:none;counter-reset:fix;font-family:var(--mono);font-size:14px;line-height:1.7;letter-spacing:.01em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.faq ol{margin:6px 0 4px 56px;max-width:72ch;padding:0 0 0 16px;border-left:2px solid color-mix(in srgb,var(--ink) 18%,transparent);list-style:none;counter-reset:fix;font-family:var(--mono);font-size:14px;line-height:1.7;letter-spacing:.01em;color:var(--text)}
 .faq ol li{position:relative;padding:8px 0 8px 34px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
 .faq ol li:first-child{border-top:0}
 .faq ol li::before{counter-increment:fix;content:counter(fix,decimal-leading-zero);position:absolute;left:0;top:calc(8px + .3em);font-size:11px;letter-spacing:.06em;color:var(--shout)}
@@ -199,14 +201,14 @@ tbody tr:not(.group):hover{background:color-mix(in srgb,var(--shout) 14%,transpa
 /* How we test: spec-sheet document */
 .tech{counter-reset:sec}
 .tech h1{font-family:var(--display);font-weight:900;letter-spacing:-.01em}
-.tech>p,.tech li{font-family:var(--mono);font-size:14.5px;line-height:1.75;letter-spacing:.01em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.tech>p,.tech li{font-family:var(--mono);font-size:14.5px;line-height:1.75;letter-spacing:.01em;color:var(--text)}
 .tech>p:first-of-type{font-size:16px;color:var(--ink)}
 .tech b{color:var(--ink);font-weight:700}
 .tech h2{display:flex;align-items:baseline;font-size:24px;line-height:1.2;border-top:2px solid var(--ink);padding-top:18px;margin:48px 0 12px}
 .tech h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zero) " /";flex:none;width:56px;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.1em;color:var(--shout)}
 .tech ul,.tech ol,.feature ul{list-style:none;padding-left:0;margin:12px 0}
 .tech li,.feature li{position:relative;padding-left:30px;margin:0;padding-top:8px;padding-bottom:8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
-.feature li{font-family:var(--mono);font-size:15px;line-height:1.65;letter-spacing:.01em;color:color-mix(in srgb,var(--ink) 82%,transparent);max-width:70ch}
+.feature li{font-family:var(--mono);font-size:15px;line-height:1.65;letter-spacing:.01em;color:var(--text);max-width:70ch}
 .feature li b{color:var(--ink);font-weight:700}
 .tech li:last-child,.feature li:last-child{border-bottom:0}
 .tech ul li::before,.feature ul li::before{content:"";position:absolute;left:3px;top:1.35em;width:9px;height:2px;background:var(--mute)}
