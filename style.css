@@ -264,3 +264,19 @@ body.standin{display:flex;flex-direction:column;min-height:100vh}
 /* 1.0 App Store captures: cropped to the window content, so square frames */
 .shot.flat,.shot.flat img{border-radius:0}
 [hidden]{display:none!important}
+
+/* Shop: buy and licence pages */
+.buy{border:var(--rule-standard) solid var(--c-ink);padding:clamp(var(--sp-24),4vw,var(--sp-48));margin:var(--sp-32) 0}
+.buy .amount{margin:0;font-family:var(--font-display);font-stretch:var(--font-display-stretch);font-size:clamp(var(--fs-72),12vw,var(--fs-120));font-weight:var(--fw-black);letter-spacing:var(--tr-display);line-height:var(--lh-display);color:var(--c-shout-text)}
+.buy .note{margin:var(--sp-12) 0 var(--sp-24)}
+.tech .cta{margin:var(--sp-24) 0 0}
+button.btn{font-family:inherit;font-size:var(--fs-16);cursor:pointer;border-radius:0}
+.btn.plain{background:var(--c-paper);color:var(--c-ink)}
+.btn:disabled,.btn.plain[aria-disabled="true"]{background:var(--c-paper);color:var(--c-text2);box-shadow:none;transform:none;cursor:default;pointer-events:none}
+.status{margin:var(--sp-16) 0 0;font-family:var(--font-mono);font-size:var(--fs-14);line-height:var(--lh-reading)}
+.status:empty{display:none}
+.field{display:block;margin:var(--sp-24) 0 var(--sp-8);font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:var(--tr-1)}
+.tech :is(input,textarea){display:block;width:100%;padding:var(--sp-12) var(--sp-16);border:var(--rule-standard) solid var(--c-ink);border-radius:0;background:var(--c-app-paper);color:var(--c-ink);font-family:var(--font-mono);font-size:var(--fs-16);line-height:var(--lh-reading)}
+.tech textarea{font-size:var(--fs-13);word-break:break-all;resize:vertical}
+.tech :is(input,textarea):focus-visible{outline:var(--rule-standard) solid var(--c-accent);outline-offset:var(--rule-standard)}
+.tech section>p:not([class]),.tech #key-box>p{font-family:var(--font-mono);font-size:var(--fs-14);line-height:var(--lh-reading)}
