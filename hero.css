@@ -1,0 +1,103 @@
+/* Draft: dot-grid page (Aditya, 30 Dec). Folded into style.css with tokens once settled. */
+.dotgrid{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+main{overflow-x:clip}
+
+/* Hero: big logo on the grid, title under it, the app peeking in from the right */
+.hero.hero-dots{position:relative;padding-top:var(--wm-space,0)}
+.hero-dots .dotfield{position:absolute;left:var(--wm-x);top:var(--wm-y);width:var(--wm-w);height:var(--wm-h);margin:0;color:var(--c-ink)}
+.hero-dots.wide{min-height:var(--hero-h)}
+.hero-dots.wide .hero-copy{display:block;max-width:var(--left-w);padding:0 0 var(--sp-48)}
+.hero-dots.wide .hero-copy .side{max-width:640px;margin-top:var(--sp-32)}
+.hero-dots.wide .hero-shot{position:absolute;left:var(--shot-x);top:var(--shot-y);width:var(--shot-w);margin:0}
+
+/* Wordmark layers */
+.dotfield svg{display:block;width:100%;height:100%;overflow:visible}
+.dotfield .sk path,.dotfield .mo path{fill:none;stroke:currentColor;stroke-width:48;stroke-linecap:round;stroke-linejoin:round}
+.dotfield .sk path{stroke-dasharray:var(--len) 9999;stroke-dashoffset:var(--len);opacity:0}
+.dotfield.connect .sk path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .42s cubic-bezier(.45,0,.2,1) var(--sd),opacity .01s linear var(--sd)}
+.dotfield .sk{transition:opacity .7s ease}
+.dotfield.curve .sk{opacity:0}
+.dotfield .lg{opacity:0;transition:opacity .7s ease}
+.dotfield.curve .lg{opacity:1}
+.dotfield .lg .logo-dot,.dotfield .lg .red-dot{fill:var(--c-accent);transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.dotfield.dot .lg .logo-dot,.dotfield.dot .lg .red-dot{transform:scale(1);transition:transform var(--dur-stamp-land) var(--ease-stamp-land)}
+.dotfield .mo{opacity:0;transition:opacity .7s ease}
+.dotfield.play .mo{opacity:1}
+.dotfield.play .lg{opacity:0}
+.dotfield .mo .red{fill:var(--c-accent)}
+.dotfield .mo .pts circle{fill:currentColor}
+.dotfield .rd0{transform-box:fill-box;transform-origin:center}
+.dotfield .rd0.press{animation:press 1.2s cubic-bezier(.45,0,.25,1)}
+@keyframes press{0%{transform:scale(1)}38%{transform:scale(.56)}72%{transform:scale(1.02)}100%{transform:scale(1)}}
+.dotfield.still *{transition:none!important}
+
+/* Header row on the grid: each link is a capsule of joined dots */
+.bar .dotbar{display:none}
+.bar.dotnav{height:var(--bar-h);padding-top:0;padding-bottom:0}
+.bar.dotnav .dotbar{display:block;position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.bar.hide-mark .mark{opacity:0;visibility:hidden;transform:translateY(-30%);transition:opacity .6s ease,transform .6s ease,visibility 0s linear .6s}
+.bar.hide-mark.mark-on .mark{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease,transform .6s ease}
+.bar.dotnav nav a{position:absolute;display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:var(--rr);min-height:0;background:color-mix(in srgb,var(--c-ink) 16%,var(--c-paper));color:var(--c-ink);font-size:var(--nav-fs);line-height:1;white-space:nowrap;text-decoration:none;box-shadow:none;transform:none;opacity:0;clip-path:inset(0 calc(100% - var(--dd)) 0 0 round var(--rr));transition:clip-path .45s cubic-bezier(.45,0,.2,1) var(--d),opacity .01s linear var(--d),background-color .2s ease,color .2s ease}
+.bar.dotnav nav a.j{opacity:1;clip-path:inset(0 round var(--rr))}
+.bar.dotnav nav a .lbl{opacity:0;transition:opacity .3s ease calc(var(--d) + 280ms)}
+.bar.dotnav nav a.j .lbl{opacity:1}
+.bar.dotnav nav a:hover,.bar.dotnav nav a:focus-visible{background:var(--c-ink);color:var(--c-paper);transform:none;box-shadow:none}
+.bar.dotnav nav a.btn{background:var(--c-accent);color:var(--c-on-accent)}
+.bar.dotnav nav a.btn:hover,.bar.dotnav nav a.btn:focus-visible{background:var(--c-ink);color:var(--c-paper)}
+.bar.dotnav.still nav a,.bar.dotnav.still nav a .lbl{transition:none}
+
+.hero-copy{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--sp-24) var(--sp-48);padding:0 0 var(--sp-48)}
+.hero-copy h1{font-family:var(--font-display);font-stretch:var(--font-display-stretch);font-weight:var(--fw-black);font-size:clamp(var(--fs-44),5vw,var(--fs-120));line-height:var(--lh-display);letter-spacing:var(--tr-display);margin:0}
+.hero-copy .side{max-width:640px}
+.hero-copy .lede{font-weight:300;margin:0 0 var(--sp-24);font-size:clamp(var(--fs-20),1.5vw,var(--fs-30))}
+.hero-copy .cta{margin:0}
+.hero-dots:not(.wide) .hero-shot{margin-bottom:var(--sp-64)}
+
+/* Light body text (Aditya, 30 Dec). Needs a --fw-light token from the app thread before this moves into style.css */
+body{font-weight:300}
+.feature p,.feature li,.faq p,.faq ol,.tech>p,.tech li,.spec td,.specs dd small{font-weight:300}
+
+/* What it does: short text and visuals in a zigzag, using the full width */
+.zz{padding:var(--sp-64) 0 var(--sp-96)}
+.zrow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(var(--sp-32),5vw,var(--sp-128));align-items:center;margin:0 0 clamp(var(--sp-64),9vw,var(--sp-128))}
+.zrow:nth-of-type(even){grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
+.zrow:nth-of-type(even) .ztext{order:2}
+.ztext .num{display:block;font-family:var(--font-mono);font-weight:var(--fw-bold);font-size:var(--fs-14);letter-spacing:var(--tr-1);color:var(--c-shout-text);margin:0 0 var(--sp-16)}
+.ztext h3{font-family:var(--font-display);font-stretch:var(--font-display-stretch);font-weight:var(--fw-black);font-size:clamp(var(--fs-36),3.6vw,var(--fs-72));line-height:var(--lh-heading);letter-spacing:var(--tr-display);margin:0 0 var(--sp-16);text-wrap:balance}
+.ztext p{margin:0;max-width:var(--measure-lede);font-size:clamp(var(--fs-16),1.25vw,var(--fs-24));line-height:var(--lh-body);font-weight:300;text-wrap:pretty}
+.ztext p a{color:inherit}
+.ztext p.soon{display:flex;align-items:center;gap:var(--sp-8);margin:0 0 var(--sp-12);font-size:var(--fs-12);font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:var(--tr-1);color:var(--c-shout-text)}
+.ztext p.soon .ico{width:var(--fs-13);height:var(--fs-13)}
+.zz .more{display:inline-block;margin-top:var(--sp-24);font-family:var(--font-mono);font-size:var(--fs-13);font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:var(--tr-1-5);color:var(--c-ink);text-decoration:none;border-bottom:var(--rule-standard) solid var(--c-accent);padding-bottom:var(--sp-4)}
+.zz .more::after{content:" \2192"}
+.zrow:nth-of-type(odd) .zvis.shot{margin-right:calc(-1 * var(--layout-gutter) - 8vw)}
+.zrow:nth-of-type(even) .zvis.shot{margin-left:calc(-1 * var(--layout-gutter) - 8vw)}
+.ztype{margin:0;font-family:var(--font-display);font-stretch:var(--font-display-stretch);font-weight:var(--fw-black);letter-spacing:var(--tr-display);line-height:var(--lh-display)}
+.ztype b{display:block;font-weight:inherit;white-space:nowrap;font-size:clamp(var(--fs-72),9.5vw,var(--fs-200))}
+.ztype b i{font-style:normal;color:var(--c-shout-text)}
+.ztype span{display:block;margin-top:var(--sp-24);font-family:var(--font-mono);font-size:var(--fs-14);font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:var(--tr-1-5)}
+.chips-big{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.08em .32em;font-size:clamp(var(--fs-44),6vw,var(--fs-120))}
+.chips-big li:nth-child(n+8){color:var(--c-shout-text)}
+.stamps{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-24) var(--sp-32)}
+.stamps .stamp{display:inline-block;border:var(--sp-4) solid currentColor;padding:.18em .38em .12em;font-size:clamp(var(--fs-36),4.4vw,var(--fs-92));text-transform:uppercase;transform:rotate(-4deg)}
+.stamps .stamp.alt{color:var(--c-shout-text);transform:rotate(3deg)}
+.stamps i{font-style:normal;font-size:clamp(var(--fs-36),4vw,var(--fs-72))}
+.zphones{display:grid;grid-template-columns:1fr 1fr;gap:clamp(var(--sp-16),2vw,var(--sp-48));max-width:900px}
+.zphones figure{margin:0}
+.zz-all{margin:0}
+@media (max-width:900px){
+  .zrow,.zrow:nth-of-type(even){grid-template-columns:minmax(0,1fr);gap:var(--sp-24)}
+  .zrow:nth-of-type(even) .ztext{order:0}
+  .zrow:nth-of-type(n) .zvis.shot{margin:0}
+}
+
+/* Compare, price and questions: title on the left, content using the rest of the width */
+.lede{font-weight:300}
+@media (min-width:1100px){
+  .compare,.price,.faq{display:flex;align-items:flex-start;gap:clamp(var(--sp-48),5vw,var(--sp-128))}
+  .sec-head{flex:0 0 calc((100% - clamp(var(--sp-48),5vw,var(--sp-128))) * 5 / 13);position:sticky;top:calc(var(--bar-h,64px) + var(--sp-16))}
+  .sec-body{flex:1 1 0;min-width:0;padding-top:var(--sp-96)}
+  .sec-head .lede{font-size:clamp(var(--fs-16),1.25vw,var(--fs-24))}
+  .sec-head .legend{flex-wrap:wrap}
+  .compare .spec{width:100%}
+}

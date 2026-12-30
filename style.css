@@ -8,8 +8,10 @@ body{margin:0;background:var(--c-paper);color:var(--c-ink);font-family:var(--fon
 a{color:inherit;text-underline-offset:var(--sp-4)}
 a:hover{color:var(--c-shout-text)}
 main,.bar,.foot{max-width:var(--layout-max-width);margin:0 auto;padding:0 var(--layout-gutter)}
+main,.bar,.foot{max-width:none} /* full width on wide screens (Aditya, 30 Dec) */
 
 .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-16);border-bottom:var(--rule-standard) solid var(--c-ink);padding-top:var(--sp-16);padding-bottom:var(--sp-16);position:sticky;top:0;background:var(--c-paper);z-index:5}
+.bar{border-bottom:0} /* no rule under the header (Aditya, 30 Dec) */
 .mark{font-family:var(--font-display);font-stretch:var(--font-display-stretch);font-weight:var(--fw-black);font-size:var(--fs-36);letter-spacing:var(--tr-wordmark);text-decoration:none;line-height:1}
 .bar nav{display:flex;gap:var(--sp-24);align-items:center;flex-wrap:wrap}
 .bar nav a{text-decoration:none;font-weight:var(--fw-bold);font-size:var(--fs-14);text-transform:uppercase;letter-spacing:var(--tr-0-5)}
