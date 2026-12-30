@@ -27,8 +27,9 @@
         buy.disabled = false; buy.textContent = 'Buy Ryve';
         Paddle.PricePreview({ items: [{ priceId: shop.price, quantity: 1 }] }).then(function(r){
           var line = r.data.details.lineItems[0];
-          $('price').textContent = line.formattedUnitTotals.subtotal;
-          $('price-note').textContent = Number(line.unitTotals.tax) > 0 ? line.formattedUnitTotals.total + ' with tax where you are.' : 'Plus any sales tax where you live.';
+          // The big number is always what they'll pay, tax included where Paddle can tell.
+          $('price').textContent = line.formattedUnitTotals.total;
+          $('price-note').textContent = Number(line.unitTotals.tax) > 0 ? 'Includes ' + line.formattedUnitTotals.tax + ' tax where you are.' : 'Plus any sales tax where you live.';
         }).catch(function(){ $('price-note').textContent = 'You’ll see the exact price at checkout.'; });
       };
       document.head.appendChild(s);
